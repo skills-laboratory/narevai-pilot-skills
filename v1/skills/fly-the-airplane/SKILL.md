@@ -64,6 +64,12 @@ Guarded and irreversible functions are in `fire-and-emergency`. Do not use them 
 3. If the airplane does not match what you expected, re-read the group and `get_function_states`. There is no action history to consult.
 4. Keep scan: attitude, airspeed, altitude, heading, engine, then navigation.
 
+### Manual control and handover
+
+- `roll-control`, like `pitch-control`, is a held control deflection, not a bank-angle target. Make small corrections and read bank and its trend after each one; neutralise as the desired bank is reached. Centring the control does not itself level the wings. Do not leave a turning input held while reading documents or reporting a problem.
+- Before handing back to automation, stabilise and trim, then neutralise and read back `pitch-control`, `roll-control` and `rudder-control`. Select the safe lateral and pitch modes, engage an available CMD channel if off, and verify its light and the actual flight path. Only then release `joystick-override` if on and recheck. Setting heading or altitude, a flight director, or an ALT HOLD FMA with both CMD lights off does not fly the airplane; toggling override off is not an autopilot handover.
+- A report does not pause the simulator. If the aircraft remains controllable and the tools work, keep the control/read loop running until safely stopped or established in verified safe flight before ending the response. Do not leave it airborne with an unverified handover or residual control input.
+
 ## 4. If you are lost
 
 - Charts and airport procedures are `flightsim-pilot` documents. `list_documents` with kind `chart` or `sop` and the airport ICAO, then `read_document`.
