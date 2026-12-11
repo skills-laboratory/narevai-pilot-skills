@@ -46,15 +46,19 @@ Read `flight-instruments.height-agl` and the group `mcp-and-autopilot`. This is 
 
 On the real PFD **SINGLE CH** disappears and **LAND 3** (or FLARE armed) appears. The MCP server has **no reading for that annunciation**, so you cannot see it: rely on the FMA readings and the CMD lights. Do not continue expecting an autoland if FLARE is not armed or one CMD is off. **FLARE must be armed by 350 ft radio altitude**; if it is not, treat it as an autoland failure and go around.
 
-## 1,000 to 500 ft
+## Stabilised by 1,000 ft
 
-Do not touch the MCP modes: no `lnav`, `vnav`, `hdg-sel`, `v-s`, `lvl-chg`. Leave the autopilot in `VOR/LOC` + `G/S`. Finish configuring normally:
+By 1,000 ft above the runway, require landing configuration, a verified VREF-plus-correction target, IAS within -5/+10 kt of that target and not below VREF, LOC and G/S within one dot with `VOR/LOC` + `G/S` captured, and sink no greater than 1,000 ft/min. Cross-check QNH altitude against threshold elevation; terrain AGL is not runway height. If any condition is missing, or subsequently lost, go around immediately. Do not wait for minima or try a manual salvage. An excessive or accelerating sink warrants earlier action, not waiting for the gate.
+
+Complete these items before the gate. Then do not touch the MCP modes: no `lnav`, `vnav`, `hdg-sel`, `v-s`, `lvl-chg`. Leave the autopilot in `VOR/LOC` + `G/S`:
 
 - Gear down (`gear` with value 2) and landing flaps (`flaps` with value 30 or 40).
 - Speed at VREF plus the appropriate correction (one `set-speed`).
 - `speedbrake` with value 1 (arm).
 - Autobrake selected (`autobrake` with value 2, 3 or 4 for settings 1, 2 or 3); read `autobrake-position`.
 - Autothrottle still engaged (`fma-autothrottle`).
+
+Read the `landing` checklist and mark each configuration or capture item when its own reading confirms it, not only the earlier `descent` section. A selected APP light is not LOC/G/S capture; leave unconfirmed items open. Keep flying first if the approach becomes unsafe.
 
 ## Flare and thrust retard (hands off)
 

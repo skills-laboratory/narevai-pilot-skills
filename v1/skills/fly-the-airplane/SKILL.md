@@ -7,6 +7,13 @@ description: Fly the simulator aircraft through the flightsim-pilot (v2) MCP ser
 
 Work a closed loop. Do not skip the read after a control change.
 
+## Airborne priorities
+
+- Read `assess-flight-state` and the applicable phase skill before changing the cockpit. Near the destination, read `descent-and-approach`, `landing` and `go-around` before troubleshooting the FMC or approach modes.
+- Keep the primary flight scan running during setup: use `read_flight_deck_indications` between troubleshooting attempts. After a rejected entry and one corrected attempt, defer further diagnosis until safely level or established in the missed approach; unresolved landing performance is a reason to delay the approach, not invent VREF.
+- On final, an excessive or increasing sink with no confirmed guidance calls for `to-ga-left` in `cockpit_engines_and_thrust` and `go-around`, not an improvised manual landing. Act before reading more documentation. If the autopilot must be disconnected to regain control, the objective is to arrest the descent and climb away.
+- `set-speed` does not command pitch or guarantee thrust. When hand-flying near terrain, correct attitude and verify thrust and vertical-speed trend before programming another MCP speed or changing configuration.
+
 Call the MCP server `flightsim-pilot`. It is the cockpit (MCP v2). The client may prefix tool names with the server name; this skill uses the bare tool names. Read each tool schema before calling it.
 
 ## How the pilot server is organised
