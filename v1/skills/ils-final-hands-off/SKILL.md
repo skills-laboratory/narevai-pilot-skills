@@ -9,14 +9,18 @@ After **VOR/LOC** and **G/S** are captured with CMD engaged, the autopilot is fl
 
 Tools: autopilot buttons are the `cockpit_mcp_and_autopilot` tool (`action` values below); readings are `read_reading` / `read_group` on the `flightsim-pilot` server. The client may prefix tool names with the server name.
 
-Learned the hard way on an ILS Y 35 approach: the airplane was descending on the glideslope with dual AP armed for autoland; unnecessary `cmd-a` / `cmd-b` presses dropped a channel, broke G/S, and the aircraft climbed toward the missed-approach MCP altitude.
+## Identify the state before acting
 
-## What went wrong
+Read active `fma-pitch` separately from `fma-pitch-armed`, then cross-check deviation, charted geometry and actual descent over successive reads:
 
-1. **On G/S, MCP was raised to missed approach (5100).** That step is correct *only while G/S remains captured*.
-2. **CMD B dropped; CMD A/B were pressed again to “fix” dual channel.** Those presses are toggles. They dropped the other AP, upset pitch modes (split FMA codes), and extinguished APP guidance.
-3. **With G/S gone and MCP above the airplane, autopilot climbed** toward the missed-approach window. That looked like a mystery climb; it was mode reversion to the MCP altitude.
-4. Salvage attempts (more CMD presses, late VS) produced a high/slow unstable approach near the threshold.
+| What you read | What to do |
+|---|---|
+| `ALT HOLD` active, `G/S` armed, below the beam outside capture distance | Capture is still pending. Hold the permitted intercept altitude on the existing CMD, configure and keep scanning; do not set missed-approach altitude or engage the second CMD yet. |
+| `G/S` active, deviation near centre, sustained descent along the charted path | Capture is verified. Perform the allowed final actions below, one at a time with a fresh read after each. |
+| Unknown mode code or indications that disagree with geometry/flight trend | Do not decode it as capture. Keep verified safe guidance while checking; if capture/guidance cannot be confirmed with adequate margin, follow `go-around`. |
+| Previously verified G/S capture is lost, or the coupled approach becomes unstable | Follow `go-around`; do not troubleshoot by alternating MCP altitudes or selecting LVL CHG/V/S to force a descent. |
+
+A populated armed field, valid receiver flag, centred localizer or two CMD lights does not establish vertical capture. A full-scale below-path deviation is not glideslope alive or capture, and a descent in `MCP SPD` is not G/S tracking. Until the capture row is satisfied, use the intercept procedure in `descent-and-approach`, not the captured-final actions.
 
 ## Hard rules on final
 
@@ -26,7 +30,7 @@ Once **VOR/LOC** is active and **G/S** is armed or active:
 |---|---|
 | Configure gear / flaps / speedbrake / CONT per checklist | Press `cmd-a`, `cmd-b` or a hold variant again |
 | Set landing speed once (`set-speed`); leave it | Toggle `app`, `vor-loc`, `lvl-chg`, `vnav`, or `hdg-sel` |
-| Engage **`cmd-b-hold` once** early (before 1500 ft height AGL), confirm both CMD lights, then stop pressing CMD and keep scanning | “Re-engage” dual AP mid-final |
+| After verified G/S capture, engage **`cmd-b-hold` once** early (before 1500 ft height AGL), confirm both CMD lights, then stop pressing CMD and keep scanning | Engage the second CMD while G/S is only armed, or “re-engage” dual AP mid-final |
 | After **stable G/S capture and established descent**, set MCP missed approach (`set-altitude`) | Set missed MCP if G/S is not confirmed captured |
 | Monitor only: IAS, VS, height AGL, altitude, FMA, both CMD lights, localizer and glideslope dots | Fix a broken G/S with V/S scrapes close-in |
 
@@ -43,8 +47,8 @@ Once **VOR/LOC** is active and **G/S** is armed or active:
 If vertical speed goes positive after you were descending on G/S:
 
 1. Read `mcp-and-autopilot.selected-altitude` and the FMA readings (`fma-pitch`, `fma-pitch-armed`, `fma-roll`) immediately.
-2. If MCP is **above** you and G/S is no longer active, the AP is climbing to MCP — that is expected after G/S loss, not a trim mystery.
-3. **Do not** try to force a late descent onto the path inside ~3–4 NM when high.
+2. Check the active pitch mode and CMD lights before attributing the climb to the selected altitude: `ALT HOLD` holds the current altitude, whereas LVL CHG/V/S can fly toward an MCP target. An MCP value above you does not by itself explain the response or restore G/S.
+3. **Do not** alternate higher/lower MCP settings to test the guidance, or force a late descent onto the path inside ~3–4 NM when high.
 4. Fly the **published missed approach** (`to-ga-left`, flaps/gear schedule, MCP missed altitude), then set up a clean second ILS.
 
 ## Allowed final actions only
