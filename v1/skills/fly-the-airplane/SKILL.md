@@ -7,6 +7,8 @@ description: Fly the simulator aircraft through the flightsim-pilot (v2) MCP ser
 
 Work a closed loop. Do not skip the read after a control change.
 
+Keep the loop running even when no control change is needed: take another `read_flight_deck_indications`, check progress toward the next flight gate, and act or read again. A progress message, issue report or completed CDU entry is not a handover; the airplane keeps flying after you stop calling tools. For a landing task, do not finish until fresh readings confirm touchdown at the destination and zero ground speed, and the applicable landing and after-landing checklist items are verified and marked, or you have explained why safe continuation is impossible.
+
 Call the MCP server `flightsim-pilot`. It is the cockpit (MCP v2). The client may prefix tool names with the server name; this skill uses the bare tool names. Read each tool schema before calling it.
 
 ## How the pilot server is organised
@@ -63,6 +65,7 @@ Guarded and irreversible functions are in `fire-and-emergency`. Do not use them 
 2. Recheck the primary flight instruments and the group you changed.
 3. If the airplane does not match what you expected, re-read the group and `get_function_states`. There is no action history to consult.
 4. Keep scan: attitude, airspeed, altitude, heading, engine, then navigation.
+5. Interleave document/CDU work with fresh flight-deck scans; do not let troubleshooting hide glideslope capture, configuration or autoland checks. If essential preparation cannot be completed before the stable-approach gate, go around rather than leave an unfinished setup descending unattended.
 
 ## 4. If you are lost
 
@@ -75,7 +78,7 @@ Guarded and irreversible functions are in `fire-and-emergency`. Do not use them 
 - **`pitch-control` is the elevator position (-1 to 1 of full travel), held until you change it.** It is not a pitch angle or a rate, and its effect grows with airspeed, so the same value does far more at high speed. Seen in flight: one large input over-rotated to ~35° within seconds and bled the speed to ~98 kt, and the large correction in the other direction drove a -16° dive into the ground; a modest input at 195 kt gave +10,000 ft/min and a stall. Make small changes (any value from -1 to 1 is accepted), one change per read, read `flight-instruments.pitch` and its `trend` right after each one, base the next input on what you just read and not on the previous input, and let the input go back to 0 when the pitch is right. Your calls take seconds, so a manual pitch loop lags: do not chase a reading, hand over to `cmd-a` at 400 ft AGL (HDG SEL / LNAV and the pitch mode set). A fresh run can retain the previous attempt's control/FMA state, so read and zero `flight-controls.pitch-control` in preflight.
 - **VNAV may not start the descent.** With `NAV DATA OUT OF DATE` on the CDU, VNAV PTH can hold cruise even after a lower MCP altitude. Watch the PROG `TO T/D`; if the aircraft does not descend, take `lvl-chg` (annunciates `MCP SPD`) or `v-s` deliberately and manage drag with `speedbrake` value 2.
 - **A radio course may not set.** `set-nav-1-course` / `set-nav-2-course` can be accepted while the reading stays 0; verify the read-back and do not assume APP will track the published course. `nav-1-dme` did not track distance here — prefer the FMC PROG `DTG` and `latitude`/`longitude` for position.
-- **Autoland may not flare.** Even with both CMD lights on, `fma-pitch-armed`/`fma-roll-armed` can stay empty and `fma-pitch` remain `G/S` through 50 ft. If FLARE is not armed by ~350 ft AGL, expect a firm touchdown or go around.
+- **Autoland may not flare.** Even with both CMD lights on, `fma-pitch-armed`/`fma-roll-armed` can stay empty and `fma-pitch` remain `G/S` through 50 ft. If FLARE is not armed by ~350 ft AGL on an intended autoland, go around; do not accept an unflared G/S touchdown.
 - **Rollout:** the autopilot disconnects on touchdown (both CMD lights off). Take the rudder immediately. The first `reverse-thrust` may not engage (N1 stayed ~60% and the speed rose); if so set `throttle` 0 and use `brakes`, and reverse only when `reverser-*` actually spools. Without pedal input the aircraft drifts off a narrow runway centreline.
 - **Transient errors:** `get_function_states` and some `read_group` calls intermittently answer `Simulator is unavailable`; retry the same call.
 - **PDF charts may be unreadable** (`read_document` on a chart returns a PDF resource some models cannot read): fall back to the numbers in the relevant skill and confirm with the user.

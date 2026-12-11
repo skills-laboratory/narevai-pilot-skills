@@ -1,6 +1,7 @@
 ---
 name: descent-and-approach
-description: Descend the Zibo 737-800X from cruise and set up an ILS approach: VNAV or LVL CHG descent, speed and drag, altimeter at the transition, ILS tuning and identification, intercept from below, gear and flaps for a stabilised final. Use from top of descent until LOC and G/S are captured, or when you start within about 25 nm of the airport.
+description: >-
+  Descend the Zibo 737-800X from cruise and set up an ILS approach: VNAV or LVL CHG descent, speed and drag, altimeter at the transition, ILS tuning and identification, intercept from below, gear and flaps for a stabilised final. Use from top of descent until LOC and G/S are captured, or when you start within about 25 nm of the airport.
 ---
 
 # Descent and approach
@@ -18,6 +19,9 @@ Use `fly-the-airplane` for how the tools work. Read the `descent` and `approach`
 
 ## ILS setup
 
+- **Landing reference before final:** read APPROACH REF with `init-ref` and `read_group` on `fmc-cdu`. If gross weight is blank, use the current `takeoff-data.gross-weight` in the FMC display units; this installation uses thousands of pounds, so convert kilograms with × 2.2046 / 1000 before entering GROSS WT. An INVALID ENTRY is a reason to check units and labels, not repeatedly try tonnes or rebuild takeoff performance in flight.
+- Read the computed VREF for the planned landing flap setting, then select/enter that flap/speed pair at the displayed **FLAP/SPD** field; merely displaying a VREF table is not a completed entry. Read back the selected pair, then set MCP speed to that VREF plus the required wind correction and verify `selected-speed` and actual IAS. The CDU does not set the MCP speed or move the flap lever. Mark the VREF item only after the selected reference is confirmed.
+
 - Tune and identify with `cockpit_radios_and_ils`: `set-nav-1-standby-frequency` (MHz), `nav-1-swap`, `set-nav-1-course` to the inbound course; the same for Nav 2. Verify `radios-and-ils.nav-1-frequency`, `nav-1-ident` (it must match the chart), `nav-1-course`, then `nav-1-localizer` and `nav-1-glideslope` (dots), `nav-1-dme` and `nav-1-glideslope-flag`.
 - The localizer is receivable only on the approach side: an empty ident away from the final course is not a reason to scan frequencies. If it stays empty on the extended centreline within range, read the chart again.
 - The localizer and glideslope appear only near the final course and within about 25 nm of the runway. An empty ident, `nav-1-localizer` 0.0 and `nav-1-glideslope-flag` 1 farther out or off the course are normal, not a fault. Do not stop the flight because of them: navigate with the FMC (`LEGS`, PROG `DTG`) and check the radio again once you are established on the final course.
@@ -30,9 +34,9 @@ Use `fly-the-airplane` for how the tools work. Read the `descent` and `approach`
 - Plan the join before descending: the final course starts on the extended centreline, about 10 to 15 nm out, with the aircraft below the glideslope altitude for that distance (field elevation plus about 320 ft per nm) and at about 160 to 180 kt. Arriving at 8 nm at 5,000 ft and 200 kt is too high and too fast: turn away and re-join from the correct side; do not try to capture from above.
 - Keep the pattern tight around the field. Do not fly tens of nautical miles away from the centreline and back; it costs time and altitude and leaves the radios unusable.
 - Capture the glideslope **from below**: hold the altitude until the 3° path reaches it (about 320 ft of path per nautical mile, so 5000 ft above the threshold is about 16 nm out) and do not descend by hand.
-- Slow down early so that gear, landing flaps and the landing speed are set before the glideslope. The autothrottle holds the selected speed, so use `set-speed` in steps and extend the flaps within their limits (see `landing`). Use `speedbrake` value 2 for drag and arm it (value 1) for landing.
+- Slow down early. At glideslope alive, lower and confirm the gear and select flaps 15; at capture, select the planned landing flaps and settle at landing speed, completing configuration by 1000 ft AGL (see `landing`). The autothrottle holds the selected speed, so use `set-speed` in steps and extend flaps within their limits. Use `speedbrake` value 2 for drag and arm it (value 1) for landing.
 - Select `app` when properly positioned: the localizer is alive (ident matches, `nav-1-localizer` within about two dots, on the final course). Verify LOC and G/S **armed** (`fma-roll-armed`, `fma-pitch-armed`), then **captured** (`fma-roll` `VOR/LOC`, `fma-pitch` `G/S`). Do not assume autoland is available merely because `app` is selected. From capture follow `ils-final-hands-off`, then `landing`.
-- If the approach is not stable by about 1000 ft AGL, or guidance is lost, follow `go-around`.
+- Be stable by about 1000 ft AGL: gear down and confirmed, planned landing flaps set, IAS settled at the verified VREF plus correction, LOC/G/S captured and the landing method established. Continue reading through capture and hand over to `landing`, not to a final response. If these conditions are missing, or guidance is lost, follow `go-around`.
 
 ## RNAV approach instead
 
