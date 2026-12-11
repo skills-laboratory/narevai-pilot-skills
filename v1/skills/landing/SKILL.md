@@ -13,6 +13,8 @@ A coupled ILS with a single autopilot (CMD A only) tracks LOC and G/S down to mi
 
 ## Before intercepting the ILS
 
+For an airborne arrival, first complete `descent-and-approach` preparation, including valid APPROACH REF weight/VREF, minimums, QNH, autobrake and the warning scan in `fly-the-airplane`. Reconcile the `descent` and `approach` checklist marks before switching to `landing`; keep any tool-blocked or inapplicable items explicit rather than abandoning the rest of a section.
+
 Set up and read back each item:
 
 1. **Nav 1 and Nav 2** on the same ILS frequency: `set-nav-1-standby-frequency` / `set-nav-2-standby-frequency`, then `nav-1-swap` / `nav-2-swap`. Frequency, identifier and course come from the chart (`list_documents` / `read_document`), never from memory. Verify `radios-and-ils.nav-1-ident` and `nav-2-ident` match the chart.
@@ -75,6 +77,8 @@ Autoland keeps the airplane on the centreline but is not a taxi system. You own 
 3. **Autobrake** slows the airplane (`autobrake-position` shows the setting). Do not use `brakes` straight away, because manual braking can disarm it. Use `brakes` (3 s regular) or `brakes-max` in `cockpit_brakes_flaps_and_gear` only if the airplane is not decelerating enough.
 4. **Disconnect the autopilot** with `ap-disconnect` in `cockpit_mcp_and_autopilot` once the airplane is slow and straight on the centreline. Do not use it on approach; to give up an approach use `to-ga-left`.
 5. Read `ground-speed`, `fma-roll` and the CMD lights between steps.
+
+Once stopped, complete and verify the `after_landing` checklist, then repeat the warning scan in `fly-the-airplane`, including disconnect alerts and any cautions caused by configuration changes. Before reporting completion, re-read `descent`, `approach`, `landing` and `after_landing` and reconcile every confirmed item; list any unresolved items without claiming they passed.
 
 ## Vacate the runway
 

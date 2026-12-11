@@ -7,6 +7,15 @@ description: Descend the Zibo 737-800X from cruise and set up an ILS approach: V
 
 Use `fly-the-airplane` for how the tools work. Read the `descent` and `approach` checklist sections (`read_checklist` with `category`) and mark items as you confirm them. If you start close to the airport with the autopilot already flying, look first (`assess-flight-state`) and do not change what is already right. Do not press `lnav` or `vnav` when the FMC has no route.
 
+Complete the warning scan and system-annunciator recall in `fly-the-airplane` during preparation, even when starting in the air: a running aircraft is not evidence that its cautions have been reviewed.
+
+## Landing performance before intercept
+
+- Open APPROACH REF and verify gross weight, the intended landing flap setting and its computed VREF. If gross weight is blank and all VREF rows are dashes, entering origin/destination alone does not initialise performance.
+- Read `takeoff-data.gross-weight` and `fuel-total`. Use only the PERF INIT weight steps in `fmc-setup`: ZFW in thousands of pounds = (gross weight kg − fuel kg) × 2.2046 / 1000. Enter ZFW at `lsk-3l` on PERF INIT and verify the displayed gross weight matches the current aircraft weight in the page's units. Do not redo IRS alignment, departure setup or takeoff data in flight.
+- Return to APPROACH REF, select the computed flap/VREF pair into FLAP/SPD and read it back. Mark the VREF checklist item only after that entry is confirmed; MCP speed alone is not a VREF entry. Set the approach target from VREF plus the prescribed correction, not an arbitrary fixed landing speed.
+- If valid landing performance remains unavailable, report the missing data and use an approved documented alternative. If a safe target cannot be established before the stabilised-approach gate, go around rather than troubleshoot the CDU on short final.
+
 ## Descent
 
 - Before top of descent, confirm the arrival and the approach, then select the permitted lower altitude on the MCP. A VNAV descent cannot begin normally while the MCP stays at the cruise altitude. Monitor path and speed; manage drag with `speedbrake` value 2 when necessary.
@@ -23,7 +32,7 @@ Use `fly-the-airplane` for how the tools work. Read the `descent` and `approach`
 - The localizer and glideslope appear only near the final course and within about 25 nm of the runway. An empty ident, `nav-1-localizer` 0.0 and `nav-1-glideslope-flag` 1 farther out or off the course are normal, not a fault. Do not stop the flight because of them: navigate with the FMC (`LEGS`, PROG `DTG`) and check the radio again once you are established on the final course.
 - `height-agl` is the height above the terrain directly below, not above the runway. Over high ground it is smaller than altitude minus the field elevation. Use altitude (QNH) against the chart altitudes, and `height-agl` only near the field.
 - A radio course may not set (the reading stays 0) and `nav-1-dme` may not track distance. Read the course back; if it will not set, treat the intercept as suspect and watch the localizer dots. Use the FMC PROG `DTG` or `latitude` / `longitude` for distance.
-- Set minimums, the landing lights and signs and the autobrake the checklist asks for.
+- Set and verify the chart's minimums source and value, landing lights, signs and autobrake. Confirm the QNH setting as well. Mark minimums and autobrake in `descent`, and altimeter and passenger signs in `approach`, against the returned checklist items as soon as each is verified; do not lose those marks when moving to the landing checklist.
 
 ## Intercept and configure
 

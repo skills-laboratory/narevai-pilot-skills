@@ -87,9 +87,19 @@ The flight is scored on the checklist items you mark with `mark_checklist`, so a
 - Read a section with `read_checklist` (`category`) when you reach that part of the flight. The first scoped read returns `user_id`, `run_id` and `execution_id`; reuse them.
 - When you have done an item and seen the confirmation (a reading, `verified: true`, or the FMA), mark it at once with `mark_checklist` (`section`, `item`). Do not wait and do not batch it for later.
 - If you did something before you read its section, read the section and mark what you already did and confirmed.
-- Before you move on to the next part of the flight, read the section you are finishing and mark every item you did and confirmed. Leave an item unmarked only if you did not do it or could not confirm it, and say so.
+- Before changing phases, after an interruption, and before the final report, re-read the relevant checklist categories and reconcile their returned marks with the aircraft evidence. Do not rely on a remembered progress count: a completed cockpit action is not a recorded checklist mark. Finish applicable outstanding steps while safe, then mark each confirmed item; report unperformed or unverifiable items separately.
+- Treat a blocked item independently: a failed light or missing indicator does not prevent confirming and marking the other items. For conditional items, establish applicability from the procedure; never select a warning inhibit or change the landing plan just to obtain a mark. Use an N/A response only if the checklist supports it; otherwise explain the unmarked item.
 - Never mark an item you did not do, and never mark a whole section in one go.
 - Marks record your acknowledgement, not the simulator state, so keep reading the airplane as usual.
+
+## Warning scan on arrival and after landing
+
+The flight-deck overview and a completed landing checklist do not establish that warnings are clear. At an airborne takeover, during descent preparation, and once stopped after landing, read `fire-and-emergency` for `master-caution` and the six-pack annunciators; discover any other warning and autoflight-disconnect indications with `list_readings` and read them too.
+
+- Perform system-annunciator recall using the documented control, then inspect the annunciators. A read alone is not the checklist's recall action. Diagnose each lit system and follow its procedure before acknowledging it; do not reset alarms merely to make the cockpit appear clear.
+- After correcting or accounting for the condition as the procedure permits, use `cockpit_fire_and_emergency` `master-caution-captain` if required and re-read `master-caution` and the six pack. If a caution returns, investigate the remaining condition.
+- After intentional AP/A/T disconnection on rollout, check for disconnect alerts and acknowledge them only with the documented control after confirming both CMD channels are off and thrust is under control. Do not re-engage automation to silence an alert.
+- Recheck after the after-landing configuration changes. If any warning persists or cannot be observed, report the exact unresolved indication or missing feedback; do not claim warnings are clear.
 
 ## Related skills
 
