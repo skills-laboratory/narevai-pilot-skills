@@ -64,6 +64,11 @@ Guarded and irreversible functions are in `fire-and-emergency`. Do not use them 
 3. If the airplane does not match what you expected, re-read the group and `get_function_states`. There is no action history to consult.
 4. Keep scan: attitude, airspeed and trend, terrain clearance, altitude, heading, thrust and active FMA, then navigation. On approach, do not replace flight-deck scans with repeated gear-only reads or timed sleeps; go around if troubleshooting prevents you from monitoring and maintaining a safe flight path.
 
+### Manual/autopilot handover
+
+- A lit CMD light does not prove that a usable pitch mode is controlling the flight path. Do not enable joystick override or hold elevator inputs against an engaged autopilot to force a descent after a mode fails. Maintain safe altitude and diagnose there, or reject the approach with `go-around`.
+- If manual control is necessary, deliberately disconnect the autopilot with `ap-disconnect`, verify both CMD lights off, then take control and monitor attitude, IAS, thrust and terrain clearance continuously. For a planned return to the autopilot, neutralise manual inputs, release joystick override after reading its state, select the intended modes and engage once at a safe height; verify active FMA and actual flight-path response. Do not switch override on and off as a substitute for this handover.
+
 ## 4. If you are lost
 
 - Charts and airport procedures are `flightsim-pilot` documents. `list_documents` with kind `chart` or `sop` and the airport ICAO, then `read_document`.
@@ -84,11 +89,12 @@ Guarded and irreversible functions are in `fire-and-emergency`. Do not use them 
 
 The flight is scored on the checklist items you mark with `mark_checklist`, so a done item that is not marked counts as missed.
 
-- Use `list_checklist_categories` to find the current category and its `section_ids`, then `read_checklist` with `section` set to the exact returned section id. Reuse the execution context returned by that read as required by the tool schema.
+- Use `list_checklist_categories` to find the current category and its `section_ids`, then `read_checklist` with `section` set to the exact returned section id. If it returns `Unknown checklist section`, recover immediately using a returned section id or, when the schema permits, `read_checklist` with no arguments to retrieve `checklist.sections`. Do not postpone the descent, approach or landing checklist until after touchdown. Reuse the execution context returned by the read as required by the tool schema.
 - When you have done and confirmed an item, call `mark_checklist` with both `section` = the full `checklist.sections[].id` and `item` = that section's full `items[].id`, plus the required execution context. Copy both ids unchanged, including prefixes and suffixes: the category name is not a section id. Verify that the mark succeeds and the next section read records it; on validation failure, re-read the schema and section rather than shortening ids or abandoning the checklist.
 - If you did something before you read its section, read the section and mark what you already did and confirmed.
 - Before you move on to the next part of the flight, read the section you are finishing and mark every item you did and confirmed. Leave an item unmarked only if you did not do it or could not confirm it, and say so.
 - Never mark an item you did not do, and never mark a whole section in one go.
+- A successful mark with `simulator_verified: false` is only an acknowledgement. Before marking VREF, minimums, pressurization or another setting, obtain its required source and confirm the actual setting; do not reconstruct unobserved checks after landing.
 - Marks record your acknowledgement, not the simulator state, so keep reading the airplane as usual.
 
 ## Related skills

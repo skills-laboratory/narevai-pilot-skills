@@ -11,6 +11,8 @@ Tools: autopilot buttons are `cockpit_mcp_and_autopilot`, radios are `cockpit_ra
 
 A coupled ILS with a single autopilot (CMD A only) tracks LOC and G/S down to minima but does not flare or roll out. You land it manually, so tell the user that the landing needs manual input. Do not call it an autoland. A proper autoland needs both autopilots engaged and the autoland armed (checks below).
 
+An unavailable ILS is not automatically a visual approach. Continue visually only with the destination runway positively identified, its threshold position verified, a stable visual path and a deliberate manual-control handover (`fly-the-airplane`). Clear weather, an approximately correct heading, zero radio dots or low terrain AGL alone do not meet these conditions; otherwise go around.
+
 ## Before intercepting the ILS
 
 Set up and read back each item:
@@ -53,6 +55,7 @@ Complete configuration before this gate, not between 1,000 and 500 ft. Require a
 - Gear down (`gear` with value 2): all three `*-gear-down` readings true and all transit indications clear, not just the handle down. Landing flaps (`flaps` with value 30 or 40) in position.
 - Speed at VREF plus the appropriate correction (one `set-speed`).
 - `speedbrake` with value 1 (arm).
+- Verify the speedbrakes are armed, not deployed. With excessive sink or falling IAS, initiate the go-around with thrust and pitch and retract any deployed speedbrake; do not add spoiler drag to slow the descent.
 - Autobrake selected (`autobrake` with value 2, 3 or 4 for settings 1, 2 or 3); read `autobrake-position`.
 - Autothrottle controlling speed: verify the active `fma-autothrottle`, actual IAS trend and thrust response. ARM or `selected-speed` alone does not maintain speed; if the FMA is blank and IAS is falling, add thrust and go around instead of waiting for the speed selector to work.
 
@@ -60,7 +63,7 @@ If a gate check fails, or deteriorates later, go around before troubleshooting. 
 
 ## Flare and thrust retard (hands off)
 
-Do nothing with the controls. You must **not** try to flare or pull the throttles yourself.
+These hands-off instructions apply only to a verified dual-channel autoland with the required modes armed. Do nothing with the controls in that case; do not try to flare or pull the throttles yourself. Without that verified capability, do not wait for an automatic flare.
 
 1. About **50 ft**: the AFDS flares automatically. `fma-pitch` changes from `G/S` to `FLARE` and the flight director bars retract. Do not disconnect the autopilot.
 2. About **27 ft**: the autothrottle retards the thrust levers toward idle during the flare.
@@ -70,12 +73,14 @@ Monitor only: `airspeed`, `vertical-speed` (negative), `height-agl`, FMA, `nav-1
 
 ## After touchdown
 
+While securing and stopping the aircraft, distinguish runway landing from terrain contact: `on-ground` true and AGL near zero mean contact with some surface, not arrival at the destination. Cross-check position against the verified runway, QNH altitude against runway elevation and any available runway indications without delaying braking or directional control. Unexpected contact, abnormal bank or a new gear warning may indicate damage; report the uncertainty rather than calling it a simulator quirk or a successful visual landing. Never set a phase to manufacture arrival.
+
 Autoland keeps the airplane on the centreline but is not a taxi system. You own the stopping sequence:
 
 1. **Speedbrakes**: verify they deployed (`brakes-flaps-and-gear.speedbrake-lever` close to fully up; the armed lever deploys on touchdown).
 2. **Reverse thrust**: `cockpit_engines_and_thrust` action `reverse-thrust` holds maximum reverse for 5 seconds, then releases to idle. Repeat while `flight-instruments.ground-speed` is above about 60 kt and watch `engines-and-thrust.reverser-left` and `reverser-right`; stop reversing at about 60 kt. Do not call it in the air.
 3. **Autobrake** slows the airplane (`autobrake-position` shows the setting). Do not use `brakes` straight away, because manual braking can disarm it. Use `brakes` (3 s regular) or `brakes-max` in `cockpit_brakes_flaps_and_gear` only if the airplane is not decelerating enough.
-4. **Disconnect the autopilot** with `ap-disconnect` in `cockpit_mcp_and_autopilot` once the airplane is slow and straight on the centreline. Do not use it on approach; to give up an approach use `to-ga-left`.
+4. **Disconnect the autopilot** with `ap-disconnect` in `cockpit_mcp_and_autopilot` once the airplane is slow and straight on the centreline. Do not disconnect on approach merely to force an unverified descent; to give up an approach use `to-ga-left`. A planned manual landing requires the deliberate handover above.
 5. Read `ground-speed`, `fma-roll` and the CMD lights between steps.
 
 ## Vacate the runway
