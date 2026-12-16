@@ -5,7 +5,17 @@ description: "Descend the Zibo 737-800X from cruise and set up an ILS approach: 
 
 # Descent and approach
 
-Use `fly-the-airplane` for how the tools work. Read the `descent` and `approach` checklist sections (`read_checklist` with `category`) and mark items as you confirm them. If you start close to the airport with the autopilot already flying, look first (`assess-flight-state`) and do not change what is already right. Do not press `lnav` or `vnav` when the FMC has no route.
+Use `fly-the-airplane` for how the tools work. Read the `descent` and `approach` checklist sections (`read_checklist` with `category`) and work through their challenge/response pairs, not just the radio and autopilot items. If you start close to the airport with the autopilot already flying, look first (`assess-flight-state`) and do not change what is already right. Do not press `lnav` or `vnav` when the FMC has no route.
+
+## Complete preparation while level
+
+Use the safe level intercept to finish these items, with a flight-instrument scan between tasks. Perform each applicable action, read its result and mark its checklist item immediately; a retrospective list after touchdown cannot recover omitted preparation.
+
+- **Landing altitude and system annunciator:** verify pressurization landing altitude against field elevation; perform the checklist's annunciator recall and inspect the resulting cautions. Merely reading flight instruments or clearing a caution is not recall.
+- **Approach REF / VREF:** open the FMC if it is at MENU, use `cockpit_fmc_cdu` `init-ref` and the displayed index/line-select labels to reach APPROACH REF, and read `fmc-cdu` after each step. Check gross weight and units against `takeoff-data`, select the intended landing flap setting and enter/accept its computed VREF in the selected flap/speed field; read the page back. An empty route is not a reason to skip landing performance. If the page is unavailable, obtain weight/configuration-dependent VREF from documented performance data and report the unavailable entry rather than marking it complete. Record VREF and its documented speed correction separately from the intermediate intercept speed.
+- **Minimums:** select the chart's permitted minima and the correct radio/barometric mode, set the value, and verify both mode and value. Reading minima on a chart does not set the cockpit minimums.
+- **Approach systems:** verify QNH and STD deselected, landing lights and passenger signs appropriate to the approach, and RNP if the selected procedure requires it. For a normal flaps 30/40 landing, do not select a flaps-15 GPWS inhibit just to satisfy a conditional line.
+- **Radios and autobrake:** complete the setup and read-backs below. Re-read both checklist categories before intercept; resolve each outstanding applicable item or identify the exact missing control/reading with `report_issue`. Leave unmet or inapplicable items unmarked and explain them; never claim them solely to complete a section.
 
 ## Descent
 
@@ -23,7 +33,7 @@ Use `fly-the-airplane` for how the tools work. Read the `descent` and `approach`
 - The localizer and glideslope appear only near the final course and within about 25 nm of the runway. An empty ident, `nav-1-localizer` 0.0 and `nav-1-glideslope-flag` 1 farther out or off the course are normal, not a fault. Do not stop the flight because of them: navigate with the FMC (`LEGS`, PROG `DTG`) and check the radio again once you are established on the final course.
 - `height-agl` is height above the terrain directly below, not above the runway. Use QNH altitude for chart constraints, but monitor `height-agl` throughout for terrain clearance. Low or rapidly falling terrain clearance before the field with no captured vertical guidance is a reason to stop the approach and execute `go-around`, not to wait for G/S; prioritise terrain clearance over recapture.
 - A radio course may not set (the reading stays 0) and `nav-1-dme` may not track distance. Read the course back; if it will not set, treat the intercept as suspect and watch the localizer dots. Use the FMC PROG `DTG` or `latitude` / `longitude` for distance.
-- Set minimums, the landing lights and signs and the autobrake the checklist asks for.
+- Finish the preparation checklist above before committing to final; minimums, lights and signs are separate from radio setup.
 
 ## Intercept and configure
 

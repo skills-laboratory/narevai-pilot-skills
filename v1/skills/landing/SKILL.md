@@ -1,11 +1,13 @@
 ---
 name: landing
-description: Land the Zibo 737-800X with a proper dual-autopilot ILS autoland. Use when setting up before intercepting the ILS, capturing LOC and G/S, engaging the second autopilot, checking that autoland is really armed, flying flare and rollout, or deciding between autoland, a single-autopilot ILS and a go-around.
+description: Land the Zibo 737-800X with a proper dual-autopilot ILS autoland. Use when setting up before intercepting the ILS, capturing LOC and G/S, engaging the second autopilot, checking that autoland is really armed, flying flare and rollout, completing after-landing cleanup, or deciding between autoland, a single-autopilot ILS and a go-around.
 ---
 
 # Landing — ILS autoland
 
 Tools: autopilot buttons are `cockpit_mcp_and_autopilot`, radios are `cockpit_radios_and_ils`, gear/flaps/autobrake/speedbrake are `cockpit_brakes_flaps_and_gear`, go-around is `to-ga-left` in `cockpit_engines_and_thrust`. Readings come from `read_reading` / `read_group`. The client may prefix tool names with the server name. What not to press once on final is in `ils-final-hands-off`; this skill is the setup and the sequence. The flight phase is tracked automatically; do not set it.
+
+Read `read_checklist` category `landing` before intercept and keep its separate sections available. Mark each action or indication when confirmed, not as a batch after stopping. A lever selection and its annunciator are separate checks; discover the required reading if the combined flight-deck scan does not include it.
 
 ## Autoland is not an ILS with one autopilot
 
@@ -19,7 +21,7 @@ Set up and read back each item:
 2. **Course 1 and Course 2** on the published inbound ILS course: `set-nav-1-course` and `set-nav-2-course`; read `nav-1-course` and `nav-2-course`.
 3. **MCP altitude and pitch mode**: retain the chart-supported intercept altitude with active `ALT HOLD` while G/S is only armed. Being below the slope calls for level flight until capture, not a lower MCP target. Set the missed-approach altitude only after active `fma-pitch` `G/S` and established descent; see `descent-and-approach` and `ils-final-hands-off`.
 4. **A/T ARM** on and **flight directors** on. `a-t-arm-toggle` and `flight-director-toggle` flip each press: read `get_function_states` first.
-5. **Configure while level before capture**: reduce speed in steps and extend flaps within the documented limits, checking actual IAS and flap position each time. Obtain weight-dependent VREF from Approach REF or documented performance data; select VREF plus correction only with suitable landing configuration. Do not remain clean while waiting for G/S.
+5. **Configure while level before capture**: reduce speed in steps and extend flaps within the documented limits, checking actual IAS and flap position each time. Complete Approach REF as in `descent-and-approach`; select its weight/flap-dependent VREF plus the documented correction once suitably configured, and read back the new selected speed and actual IAS. An intercept speed of 160–180 kt is not a landing target. Do not leave the intercept speed selected after extending landing flaps.
 
 You may still be flying LNAV/VNAV, HDG SEL or LVL CHG. The ILS takes over when you arm and capture APP.
 
@@ -27,7 +29,7 @@ You may still be flying LNAV/VNAV, HDG SEL or LVL CHG. The ILS takes over when y
 
 1. Get onto an intercept heading, preferably 30° or less from the localizer course.
 2. Press **`app`** once. Read the FMA: `fma-roll-armed` `VOR/LOC` and `fma-pitch-armed` `G/S`. Do not press CMD B yet.
-3. **Localizer captures**: `fma-roll` becomes `VOR/LOC` and the airplane turns onto the centreline; G/S stays armed.
+3. **Localizer captures**: `fma-roll` becomes `VOR/LOC` and the airplane turns onto the centreline; G/S stays armed. Complete the G/S-alive checklist while waiting for capture: gear down and three green separately verified, flaps through 15 within limits toward the landing setting, both engine start switches CONT (`cockpit_engine_start`, `engine-1-start` and `engine-2-start`, value 2), speedbrake lever armed and SPEEDBRAKE ARMED indication separately confirmed. Do not retract an already-correct landing configuration to recreate a missed intermediate check.
 4. **Glideslope captures**, normally from below: `fma-pitch` becomes `G/S` and the descent begins. You now have a coupled ILS, but not yet an autoland.
 
 Do not intercept the glideslope from above and do not press APP repeatedly; if the capture does not happen, go around rather than experiment.
@@ -51,7 +53,7 @@ On the real PFD **SINGLE CH** disappears and **LAND 3** (or FLARE armed) appears
 Complete and verify the following by about 1,000 ft above the runway, not between 1,000 and 500 ft. Check QNH altitude against threshold elevation as well as terrain height; low terrain clearance earlier requires immediate attention. If configuration, speed or guidance is not stable at the gate, go around. Once captured, leave `VOR/LOC` + `G/S` active: no `lnav`, `vnav`, `hdg-sel`, `v-s` or `lvl-chg`.
 
 - Gear down (`gear` with value 2), all three gear-down indications confirmed, and landing flaps (`flaps` with value 30 or 40) indicated.
-- Actual IAS stable at VREF plus the appropriate correction, not just the selected speed.
+- State computed VREF, corrected target, selected speed and actual IAS together. Confirm actual IAS is stable at the corrected target within the documented tolerance; steady IAS alone does not prove a stable approach. If VREF is unknown or the speed is still an unvalidated intercept target at the gate, go around.
 - `speedbrake` with value 1 (arm).
 - Autobrake selected (`autobrake` with value 2, 3 or 4 for settings 1, 2 or 3); read `autobrake-position`.
 - Autothrottle still engaged (`fma-autothrottle`).
@@ -79,6 +81,15 @@ Autoland keeps the airplane on the centreline but is not a taxi system. You own 
 ## Vacate the runway
 
 Steer on the ground with the rudder control: turn `flight-controls.joystick-override` on first (toggle: read the state), then `set-rudder-control` / `rudder-control` with a small ratio (the sign moves the nose left or right: check `heading` after the first input and correct), and return it to 0 to go straight. Control speed with `throttle` and `brakes` (`ground-speed` should be slow, about 10 to 20 kt, before any turn). Follow the chart for the exit, keep to the centreline until you turn, and stop with the parking brake (`parking-brake-toggle`, read the state first) clear of the runway. Verify `on-ground`, near-zero ground speed and destination position, then report where you stopped; the phase changes automatically.
+
+## After-landing checklist
+
+Once clear of the runway, or safely stopped if that is the task's endpoint, secure the airplane and read `read_checklist` category `after_landing`. Do not do cleanup during the high-speed roll or at the expense of steering. If the run is still active, an `arrived` phase does not mean these tasks are done:
+
+- Set autobrake OFF and speedbrake DOWN; verify both positions.
+- Follow the checklist for probe heat, exterior lights, engine start switches OFF, weather radar OFF, flaps UP and the appropriate transponder mode. Discover each control's schema and related reading rather than assuming a toggle's state.
+- Mark each applicable item only after its action/read-back, including already-correct states you have verified. Report unavailable controls/readings and leave those items unmarked; do not invent completion.
+- Re-read the sections used for this arrival, compare each returned `completed` / `total` count, and account for every outstanding line before the final report. Successful individual mark calls do not prove a section is complete. Do not backfill an airborne check from the ground or undo a safe configuration merely to manufacture a missed check.
 
 ## Go around
 
