@@ -20,7 +20,9 @@ Learned the hard way on an ILS Y 35 approach: the airplane was descending on the
 
 ## Hard rules on final
 
-Once **VOR/LOC** is active and **G/S** is armed or active:
+These mode restrictions apply after **VOR/LOC** and **G/S** are both active. With G/S only armed, follow `descent-and-approach`: maintain a chart-supported intercept altitude with verified altitude hold and keep configuring. If the pitch FMA is blank or an uncommanded descent develops before capture, restore safe vertical guidance while terrain clearance permits or go around; “hands off” never means leaving an uncontrolled descent alone.
+
+Once **VOR/LOC** and **G/S** are captured:
 
 | Do | Do not |
 |---|---|

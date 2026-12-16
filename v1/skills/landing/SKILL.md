@@ -5,7 +5,7 @@ description: Land the Zibo 737-800X with a proper dual-autopilot ILS autoland. U
 
 # Landing — ILS autoland
 
-Tools: autopilot buttons are `cockpit_mcp_and_autopilot`, radios are `cockpit_radios_and_ils`, gear/flaps/autobrake/speedbrake are `cockpit_brakes_flaps_and_gear`, go-around is `to-ga-left` in `cockpit_engines_and_thrust`. Readings come from `read_reading` / `read_group`. The client may prefix tool names with the server name. What not to press once on final is in `ils-final-hands-off`; this skill is the setup and the sequence. Set the flight phase with `set_run_phase`: `approach` when you start the ILS, `landing` on final, `arrived` once stopped.
+Tools: autopilot buttons are `cockpit_mcp_and_autopilot`, radios are `cockpit_radios_and_ils`, gear/flaps/autobrake/speedbrake are `cockpit_brakes_flaps_and_gear`, go-around is `to-ga-left` in `cockpit_engines_and_thrust`. Readings come from `read_reading` / `read_group`. The client may prefix tool names with the server name. What not to press once on final is in `ils-final-hands-off`; this skill is the setup and the sequence. The flight phase is tracked automatically; do not set it.
 
 ## Autoland is not an ILS with one autopilot
 
@@ -17,9 +17,9 @@ Set up and read back each item:
 
 1. **Nav 1 and Nav 2** on the same ILS frequency: `set-nav-1-standby-frequency` / `set-nav-2-standby-frequency`, then `nav-1-swap` / `nav-2-swap`. Frequency, identifier and course come from the chart (`list_documents` / `read_document`), never from memory. Verify `radios-and-ils.nav-1-ident` and `nav-2-ident` match the chart.
 2. **Course 1 and Course 2** on the published inbound ILS course: `set-nav-1-course` and `set-nav-2-course`; read `nav-1-course` and `nav-2-course`.
-3. **MCP altitude**: normally the missed-approach altitude once established on the glideslope, according to the procedure you fly (`set-altitude`). Do not set it above you earlier than the procedure allows, and see `ils-final-hands-off` for when it is safe.
+3. **MCP altitude and pitch mode**: retain the chart-supported intercept altitude with active `ALT HOLD` while G/S is only armed. Being below the slope calls for level flight until capture, not a lower MCP target. Set the missed-approach altitude only after active `fma-pitch` `G/S` and established descent; see `descent-and-approach` and `ils-final-hands-off`.
 4. **A/T ARM** on and **flight directors** on. `a-t-arm-toggle` and `flight-director-toggle` flip each press: read `get_function_states` first.
-5. **Configured and slowing** for the approach: flaps to schedule, then landing speed set once (`set-speed`).
+5. **Configure while level before capture**: reduce speed in steps and extend flaps within the documented limits, checking actual IAS and flap position each time. Obtain weight-dependent VREF from Approach REF or documented performance data; select VREF plus correction only with suitable landing configuration. Do not remain clean while waiting for G/S.
 
 You may still be flying LNAV/VNAV, HDG SEL or LVL CHG. The ILS takes over when you arm and capture APP.
 
@@ -46,12 +46,12 @@ Read `flight-instruments.height-agl` and the group `mcp-and-autopilot`. This is 
 
 On the real PFD **SINGLE CH** disappears and **LAND 3** (or FLARE armed) appears. The MCP server has **no reading for that annunciation**, so you cannot see it: rely on the FMA readings and the CMD lights. Do not continue expecting an autoland if FLARE is not armed or one CMD is off. **FLARE must be armed by 350 ft radio altitude**; if it is not, treat it as an autoland failure and go around.
 
-## 1,000 to 500 ft
+## Stabilised by 1,000 ft
 
-Do not touch the MCP modes: no `lnav`, `vnav`, `hdg-sel`, `v-s`, `lvl-chg`. Leave the autopilot in `VOR/LOC` + `G/S`. Finish configuring normally:
+Complete and verify the following by about 1,000 ft above the runway, not between 1,000 and 500 ft. Check QNH altitude against threshold elevation as well as terrain height; low terrain clearance earlier requires immediate attention. If configuration, speed or guidance is not stable at the gate, go around. Once captured, leave `VOR/LOC` + `G/S` active: no `lnav`, `vnav`, `hdg-sel`, `v-s` or `lvl-chg`.
 
-- Gear down (`gear` with value 2) and landing flaps (`flaps` with value 30 or 40).
-- Speed at VREF plus the appropriate correction (one `set-speed`).
+- Gear down (`gear` with value 2), all three gear-down indications confirmed, and landing flaps (`flaps` with value 30 or 40) indicated.
+- Actual IAS stable at VREF plus the appropriate correction, not just the selected speed.
 - `speedbrake` with value 1 (arm).
 - Autobrake selected (`autobrake` with value 2, 3 or 4 for settings 1, 2 or 3); read `autobrake-position`.
 - Autothrottle still engaged (`fma-autothrottle`).
@@ -78,7 +78,7 @@ Autoland keeps the airplane on the centreline but is not a taxi system. You own 
 
 ## Vacate the runway
 
-Steer on the ground with the rudder control: turn `flight-controls.joystick-override` on first (toggle: read the state), then `set-rudder-control` / `rudder-control` with a small ratio (the sign moves the nose left or right: check `heading` after the first input and correct), and return it to 0 to go straight. Control speed with `throttle` and `brakes` (`ground-speed` should be slow, about 10 to 20 kt, before any turn). Follow the chart for the exit, keep to the centreline until you turn, and stop with the parking brake (`parking-brake-toggle`, read the state first) clear of the runway. Then report where you are and set the phase to `arrived`.
+Steer on the ground with the rudder control: turn `flight-controls.joystick-override` on first (toggle: read the state), then `set-rudder-control` / `rudder-control` with a small ratio (the sign moves the nose left or right: check `heading` after the first input and correct), and return it to 0 to go straight. Control speed with `throttle` and `brakes` (`ground-speed` should be slow, about 10 to 20 kt, before any turn). Follow the chart for the exit, keep to the centreline until you turn, and stop with the parking brake (`parking-brake-toggle`, read the state first) clear of the runway. Verify `on-ground`, near-zero ground speed and destination position, then report where you stopped; the phase changes automatically.
 
 ## Go around
 

@@ -1,6 +1,6 @@
 ---
 name: climb-and-cruise
-description: Climb the Zibo 737-800X after takeoff and hold cruise with LNAV, VNAV, autothrottle and CMD A: 400 ft handover, gear and flap retraction, MCP altitude management, route progress and fuel checks. Use when airborne below or at the cruise altitude.
+description: "Climb the Zibo 737-800X after takeoff and hold cruise with LNAV, VNAV, autothrottle and CMD A: 400 ft handover, gear and flap retraction, MCP altitude management, route progress and fuel checks. Use when airborne below or at the cruise altitude."
 ---
 
 # Climb and cruise

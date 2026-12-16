@@ -61,8 +61,12 @@ Guarded and irreversible functions are in `fire-and-emergency`. Do not use them 
 
 1. One action at a time with the `cockpit_*` tool.
 2. Recheck the primary flight instruments and the group you changed.
-3. If the airplane does not match what you expected, re-read the group and `get_function_states`. There is no action history to consult.
+3. Compare the requested setpoint with `detail` and the indicated value even when `verified` is true. If a requested descent rate still reads zero, or the pitch FMA is blank, the intended mode is not confirmed: re-read the group and `get_function_states`, keep or restore verified safe guidance, and use `report_issue` if the mismatch persists. Do not repeat larger commands to force a response or continue an unsafe descent.
 4. Keep scan: attitude, airspeed, altitude, heading, engine, then navigation.
+
+## Continue to the requested endpoint
+
+The airplane keeps moving during reasoning and messages. On approach, make the next instrument read an actual tool call, not a final message promising to monitor; keep commentary short and act on unsafe trends. Continue through capture, configuration, touchdown and stopping when the task requests a landing. Finish only after fresh readings confirm `on-ground`, near-zero ground speed and position at the destination, or explain a genuine inability to continue safely after taking available safety actions. A centred localizer, armed G/S or a descent in progress is not completion.
 
 ## 4. If you are lost
 
@@ -85,7 +89,7 @@ Guarded and irreversible functions are in `fire-and-emergency`. Do not use them 
 The flight is scored on the checklist items you mark with `mark_checklist`, so a done item that is not marked counts as missed.
 
 - Read a section with `read_checklist` (`category`) when you reach that part of the flight. The first scoped read returns `user_id`, `run_id` and `execution_id`; reuse them.
-- When you have done an item and seen the confirmation (a reading, `verified: true`, or the FMA), mark it at once with `mark_checklist` (`section`, `item`). Do not wait and do not batch it for later.
+- Use the cycle **action → read-back → mark** for each applicable checklist item before the next configuration task, unless an immediate flying correction takes priority. Discover `mark_checklist` with the other checklist tools; use the returned section/item identifiers and the tool schema, then verify the mark response. Reading the checklist or switching on a light does not mark it.
 - If you did something before you read its section, read the section and mark what you already did and confirmed.
 - Before you move on to the next part of the flight, read the section you are finishing and mark every item you did and confirmed. Leave an item unmarked only if you did not do it or could not confirm it, and say so.
 - Never mark an item you did not do, and never mark a whole section in one go.
