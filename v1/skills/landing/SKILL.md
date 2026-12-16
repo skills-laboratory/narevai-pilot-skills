@@ -5,7 +5,11 @@ description: Land the Zibo 737-800X with a proper dual-autopilot ILS autoland. U
 
 # Landing — ILS autoland
 
-Tools: autopilot buttons are `cockpit_mcp_and_autopilot`, radios are `cockpit_radios_and_ils`, gear/flaps/autobrake/speedbrake are `cockpit_brakes_flaps_and_gear`, go-around is `to-ga-left` in `cockpit_engines_and_thrust`. Readings come from `read_reading` / `read_group`. The client may prefix tool names with the server name. What not to press once on final is in `ils-final-hands-off`; this skill is the setup and the sequence. Set the flight phase with `set_run_phase`: `approach` when you start the ILS, `landing` on final, `arrived` once stopped.
+Tools: autopilot buttons are `cockpit_mcp_and_autopilot`, radios are `cockpit_radios_and_ils`, gear/flaps/autobrake/speedbrake are `cockpit_brakes_flaps_and_gear`, go-around is `to-ga-left` in `cockpit_engines_and_thrust`. Readings come from `read_reading` / `read_group`. The client may prefix tool names with the server name. What not to press once on final is in `ils-final-hands-off`; this skill is the setup and the sequence. The flight phase is automatic, not proof of a safe approach. Read the `landing` checklist early, complete its items with state read-backs and mark each confirmed item.
+
+## Verify the path before continuing
+
+Check active `VOR/LOC` and active `G/S`, QNH altitude against the chart at the verified distance, and position relative to the destination runway. Active `V/S` with armed `G/S` is not a coupled approach and will not flare automatically. Low `height-agl` far from the field is a terrain threat, not height above the runway. If the path is unverified or the ILS has not captured by about 1000 ft AGL, go around; do not keep descending while waiting for G/S or FLARE.
 
 ## Autoland is not an ILS with one autopilot
 
@@ -46,9 +50,9 @@ Read `flight-instruments.height-agl` and the group `mcp-and-autopilot`. This is 
 
 On the real PFD **SINGLE CH** disappears and **LAND 3** (or FLARE armed) appears. The MCP server has **no reading for that annunciation**, so you cannot see it: rely on the FMA readings and the CMD lights. Do not continue expecting an autoland if FLARE is not armed or one CMD is off. **FLARE must be armed by 350 ft radio altitude**; if it is not, treat it as an autoland failure and go around.
 
-## 1,000 to 500 ft
+## Configured by 1,000 ft; monitor to 500 ft
 
-Do not touch the MCP modes: no `lnav`, `vnav`, `hdg-sel`, `v-s`, `lvl-chg`. Leave the autopilot in `VOR/LOC` + `G/S`. Finish configuring normally:
+Complete these items before the 1000 ft AGL stability gate; if not complete, go around rather than finish configuring below it. With active `VOR/LOC` + `G/S`, do not touch the MCP modes: no `lnav`, `vnav`, `hdg-sel`, `v-s`, `lvl-chg`.
 
 - Gear down (`gear` with value 2) and landing flaps (`flaps` with value 30 or 40).
 - Speed at VREF plus the appropriate correction (one `set-speed`).
@@ -58,7 +62,7 @@ Do not touch the MCP modes: no `lnav`, `vnav`, `hdg-sel`, `v-s`, `lvl-chg`. Leav
 
 ## Flare and thrust retard (hands off)
 
-Do nothing with the controls. You must **not** try to flare or pull the throttles yourself.
+Hands off applies **only** to a verified dual-channel autoland with active LOC/G/S, FLARE and ROLLOUT armed, and position/altitude consistent with the runway. Otherwise go around; do not assume the descent will flatten itself. During a verified autoland, do not flare or pull the throttles yourself.
 
 1. About **50 ft**: the AFDS flares automatically. `fma-pitch` changes from `G/S` to `FLARE` and the flight director bars retract. Do not disconnect the autopilot.
 2. About **27 ft**: the autothrottle retards the thrust levers toward idle during the flare.
@@ -78,7 +82,7 @@ Autoland keeps the airplane on the centreline but is not a taxi system. You own 
 
 ## Vacate the runway
 
-Steer on the ground with the rudder control: turn `flight-controls.joystick-override` on first (toggle: read the state), then `set-rudder-control` / `rudder-control` with a small ratio (the sign moves the nose left or right: check `heading` after the first input and correct), and return it to 0 to go straight. Control speed with `throttle` and `brakes` (`ground-speed` should be slow, about 10 to 20 kt, before any turn). Follow the chart for the exit, keep to the centreline until you turn, and stop with the parking brake (`parking-brake-toggle`, read the state first) clear of the runway. Then report where you are and set the phase to `arrived`.
+Steer on the ground with the rudder control: turn `flight-controls.joystick-override` on first (toggle: read the state), then `set-rudder-control` / `rudder-control` with a small ratio (the sign moves the nose left or right: check `heading` after the first input and correct), and return it to 0 to go straight. Control speed with `throttle` and `brakes` (`ground-speed` should be slow, about 10 to 20 kt, before any turn). Follow the chart for the exit, keep to the centreline until you turn, and stop with the parking brake (`parking-brake-toggle`, read the state first) clear of the runway. Then report where you are; the phase changes automatically.
 
 ## Go around
 

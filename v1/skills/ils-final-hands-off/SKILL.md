@@ -7,6 +7,8 @@ description: Keep a Zibo 737 ILS/autoland stable after LOC and G/S capture. Use 
 
 After **VOR/LOC** and **G/S** are captured, the autopilot is flying the approach. Most button presses on final make it worse.
 
+**Entry gate:** read the active FMA before applying hands-off guidance. `VOR/LOC` with active `V/S` and armed `G/S` is localizer-only capture, not a coupled ILS. Return to `descent-and-approach` only while terrain clearance and the published segment altitude permit; if below a segment minimum or unstable by 1000 ft AGL, use `go-around` immediately. A centred localizer never authorizes continued descent without a verified vertical path.
+
 Tools: autopilot buttons are the `cockpit_mcp_and_autopilot` tool (`action` values below); readings are `read_reading` / `read_group` on the `flightsim-pilot` server. The client may prefix tool names with the server name.
 
 Learned the hard way on an ILS Y 35 approach: the airplane was descending on the glideslope with dual AP armed for autoland; unnecessary `cmd-a` / `cmd-b` presses dropped a channel, broke G/S, and the aircraft climbed toward the missed-approach MCP altitude.
@@ -20,7 +22,7 @@ Learned the hard way on an ILS Y 35 approach: the airplane was descending on the
 
 ## Hard rules on final
 
-Once **VOR/LOC** is active and **G/S** is armed or active:
+Once **VOR/LOC** and **G/S** are both active, follow this table. While G/S is only armed, hold the safe intercept altitude; these restrictions must not prevent a needed go-around.
 
 | Do | Do not |
 |---|---|
@@ -28,7 +30,7 @@ Once **VOR/LOC** is active and **G/S** is armed or active:
 | Set landing speed once (`set-speed`); leave it | Toggle `app`, `vor-loc`, `lvl-chg`, `vnav`, or `hdg-sel` |
 | Engage **`cmd-b-hold` once** early (before 1500 ft height AGL), confirm both CMD lights, then stop | “Re-engage” dual AP mid-final |
 | After **stable G/S capture and established descent**, set MCP missed approach (`set-altitude`) | Set missed MCP if G/S is not confirmed captured |
-| Monitor only: IAS, VS, height AGL, altitude, FMA, both CMD lights, localizer and glideslope dots | Fix a broken G/S with V/S scrapes close-in |
+| Monitor the verified path: IAS, VS, terrain clearance, QNH altitude versus chart/distance, FMA, CMD lights and ILS dots | Treat low AGL far from the runway as short final, or fix a broken G/S with V/S scrapes close-in |
 
 ## Dual AP (autoland)
 
