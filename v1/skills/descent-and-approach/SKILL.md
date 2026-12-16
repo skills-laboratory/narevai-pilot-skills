@@ -1,6 +1,6 @@
 ---
 name: descent-and-approach
-description: Descend the Zibo 737-800X from cruise and set up an ILS approach: VNAV or LVL CHG descent, speed and drag, altimeter at the transition, ILS tuning and identification, intercept from below, gear and flaps for a stabilised final. Use from top of descent until LOC and G/S are captured, or when you start within about 25 nm of the airport.
+description: "Descend the Zibo 737-800X from cruise and set up an ILS approach: VNAV or LVL CHG descent, speed and drag, altimeter at the transition, ILS tuning and identification, intercept from below, gear and flaps for a stabilised final. Use from top of descent until LOC and G/S are captured, or when you start within about 25 nm of the airport."
 ---
 
 # Descent and approach
@@ -9,6 +9,7 @@ Use `fly-the-airplane` for how the tools work. Read the `descent` and `approach`
 
 ## Descent
 
+- Recall the annunciators with `six-pack-captain` in `cockpit_fire_and_emergency`, then read `fire-and-emergency` (`master-caution` and the six-pack lamps). Recall is not proof that warnings are clear, especially when `verified` is false. Identify and resolve any indicated condition using its checklist before acknowledging Master Caution with `master-caution-captain`; read back the lamps before marking the annunciator check complete.
 - Before top of descent, confirm the arrival and the approach, then select the permitted lower altitude on the MCP. A VNAV descent cannot begin normally while the MCP stays at the cruise altitude. Monitor path and speed; manage drag with `speedbrake` value 2 when necessary.
 - Do not repeatedly press `altitude-intervention` or `speed-intervention`: they remove restrictions. If VNAV is unavailable (a stale CDU `NAV DATA OUT OF DATE` can hold cruise even with a lower MCP altitude), deliberately use `lvl-chg` or `v-s` with a verified altitude target and speed, then recover VNAV when suitable. Watch the PROG `TO T/D`.
 - A short leg needs an early descent: check the path against the altitude you need at the final approach fix and be at about 160 kt before it. Do not let the speed ride up.
