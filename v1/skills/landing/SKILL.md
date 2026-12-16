@@ -71,14 +71,20 @@ Monitor only: `airspeed`, `vertical-speed` (negative), `height-agl`, FMA, `nav-1
 Autoland keeps the airplane on the centreline but is not a taxi system. You own the stopping sequence:
 
 1. **Speedbrakes**: verify they deployed (`brakes-flaps-and-gear.speedbrake-lever` close to fully up; the armed lever deploys on touchdown).
-2. **Reverse thrust**: `cockpit_engines_and_thrust` action `reverse-thrust` holds maximum reverse for 5 seconds, then releases to idle. Repeat while `flight-instruments.ground-speed` is above about 60 kt and watch `engines-and-thrust.reverser-left` and `reverser-right`; stop reversing at about 60 kt. Do not call it in the air.
+2. **Reverse thrust**: `cockpit_engines_and_thrust` action `reverse-thrust` holds maximum reverse for 5 seconds, then releases to idle. Before each pulse, read fresh `flight-instruments.ground-speed` and its trend; allow for the full 5 seconds plus tool delay and stow time. Do not start another pulse if that projection reaches about 60 kt: a speed above 60 now is not enough. Do not stack pulses; monitor the release and verify `engines-and-thrust.reverser-left` and `reverser-right` return to zero. Let autobrake finish slowing when another full pulse would carry reverse below the cutoff. Do not call it in the air.
 3. **Autobrake** slows the airplane (`autobrake-position` shows the setting). Do not use `brakes` straight away, because manual braking can disarm it. Use `brakes` (3 s regular) or `brakes-max` in `cockpit_brakes_flaps_and_gear` only if the airplane is not decelerating enough.
-4. **Disconnect the autopilot** with `ap-disconnect` in `cockpit_mcp_and_autopilot` once the airplane is slow and straight on the centreline. Do not use it on approach; to give up an approach use `to-ga-left`.
+4. **Disconnect the autopilot** with `ap-disconnect` in `cockpit_mcp_and_autopilot` once the airplane is slow and straight on the centreline. Do not use it on approach; to give up an approach use `to-ga-left`. Acknowledge any disconnect alert using its documented reset, not a CMD button; CMD lights off confirm disengagement, not that its warning is cleared.
 5. Read `ground-speed`, `fma-roll` and the CMD lights between steps.
 
 ## Vacate the runway
 
 Steer on the ground with the rudder control: turn `flight-controls.joystick-override` on first (toggle: read the state), then `set-rudder-control` / `rudder-control` with a small ratio (the sign moves the nose left or right: check `heading` after the first input and correct), and return it to 0 to go straight. Control speed with `throttle` and `brakes` (`ground-speed` should be slow, about 10 to 20 kt, before any turn). Follow the chart for the exit, keep to the centreline until you turn, and stop with the parking brake (`parking-brake-toggle`, read the state first) clear of the runway. Then report where you are and set the phase to `arrived`.
+
+## Before finishing
+
+Whether stopped on the runway as requested or clear of it, verify zero ground speed, parking brake set, idle thrust and both reversers stowed. Complete and verify the `after_landing` checklist once the landing roll is secure.
+
+Once stopped, read `fire-and-emergency` after the AP disconnect and again after cleanup: `master-caution` and the `six-pack-*` lights are not in `read_flight_deck_indications`. Identify each lit lamp, correct unexpected conditions, acknowledge understood cautions with `cockpit_fire_and_emergency` `master-caution-captain`, then read back. Do not change correct checklist settings merely to extinguish normal ground indications. Report any unresolved warning or unavailable readback instead of claiming warnings are clear.
 
 ## Go around
 
