@@ -1,6 +1,6 @@
 ---
 name: cold-and-dark-start
-description: Start the Zibo 737-800X from cold and dark: battery, APU, power, IRS alignment, air, engine start and clearing Master Caution. Use when the cockpit is dark, nothing is powered and the engines are off.
+description: "Start the Zibo 737-800X from cold and dark: battery, APU, power, IRS alignment, air, engine start and clearing Master Caution. Use when the cockpit is dark, nothing is powered and the engines are off."
 ---
 
 # Cold and dark start

@@ -12,7 +12,7 @@ Call the MCP server `flightsim-pilot`. It is the cockpit (MCP v2). The client ma
 ## How the pilot server is organised
 
 - **Readings** are named values: `read_flight_deck_indications`, `list_readings`, `read_reading`, `read_group`. `read_flight_deck_indications` reads the whole airplane in one call, all values taken together: flight instruments, altimeter, engines, FMA and MCP selections, flaps, gear, speedbrake, autobrake, and nav 1 and 2 with localizer, glideslope and DME. It returns `read_ms`, `window` (seconds) and `groups`; each reading has `trend` (change per second over `window`) and `ago` (the value `window` seconds earlier). Start every cycle with it instead of several `read_group` calls, and use `read_group` or `read_reading` only for what it does not list.
-  Reading ids look like `flight-instruments.airspeed` or `mcp-and-autopilot.cmd-a`. Groups: `v-speeds`, `takeoff-data`, `fmc-cdu`, `flight-instruments`, `altimeter`, `weather`, `radios-and-ils`, `runway-and-approach`, `engines-and-thrust`, `brakes-flaps-and-gear`, `flight-controls`, `mcp-and-autopilot`, `lights-and-transponder`, `electrical`, `apu-and-fuel`, `hydraulics-and-air`, `anti-ice-and-wipers`, `engine-start`, `lights-and-signs`, `efis-captain`, `efis-first-officer`, `irs`, `display-panels`, `radio-panel-and-audio`, `tests-and-service`, `fire-and-emergency`.
+  Use fully qualified reading ids such as `flight-instruments.airspeed` or `mcp-and-autopilot.cmd-a` with `read_reading`; short ids in a flight-deck snapshot are scoped to their group. If an id is unknown, use the group or `list_readings` instead of guessing. Groups: `v-speeds`, `takeoff-data`, `fmc-cdu`, `flight-instruments`, `altimeter`, `weather`, `radios-and-ils`, `runway-and-approach`, `engines-and-thrust`, `brakes-flaps-and-gear`, `flight-controls`, `mcp-and-autopilot`, `lights-and-transponder`, `electrical`, `apu-and-fuel`, `hydraulics-and-air`, `anti-ice-and-wipers`, `engine-start`, `lights-and-signs`, `efis-captain`, `efis-first-officer`, `irs`, `display-panels`, `radio-panel-and-audio`, `tests-and-service`, `fire-and-emergency`.
 - **Cockpit actions** are one tool per group (`cockpit_<group>`, with dashes turned into underscores, for example `cockpit_engine_start`, `cockpit_electrical`, `cockpit_efis_captain`). Each takes `action` (an enum listed in the tool description with its kind, unit and range or positions) and, depending on the kind, `value` or `text`:
   - `press`: no value. `toggle`: flips the switch.
   - `setpoint` and knobs: `value` in the listed unit. The server turns the knob until it matches, so one call is enough.
@@ -62,7 +62,7 @@ Guarded and irreversible functions are in `fire-and-emergency`. Do not use them 
 1. One action at a time with the `cockpit_*` tool.
 2. Recheck the primary flight instruments and the group you changed.
 3. If the airplane does not match what you expected, re-read the group and `get_function_states`. There is no action history to consult.
-4. Keep scan: attitude, airspeed, altitude, heading, engine, then navigation.
+4. Keep scan: attitude, airspeed and trend, terrain clearance, altitude, heading, thrust and active FMA, then navigation. On approach, do not replace flight-deck scans with repeated gear-only reads or timed sleeps; go around if troubleshooting prevents you from monitoring and maintaining a safe flight path.
 
 ## 4. If you are lost
 
@@ -84,8 +84,8 @@ Guarded and irreversible functions are in `fire-and-emergency`. Do not use them 
 
 The flight is scored on the checklist items you mark with `mark_checklist`, so a done item that is not marked counts as missed.
 
-- Read a section with `read_checklist` (`category`) when you reach that part of the flight. The first scoped read returns `user_id`, `run_id` and `execution_id`; reuse them.
-- When you have done an item and seen the confirmation (a reading, `verified: true`, or the FMA), mark it at once with `mark_checklist` (`section`, `item`). Do not wait and do not batch it for later.
+- Use `list_checklist_categories` to find the current category and its `section_ids`, then `read_checklist` with `section` set to the exact returned section id. Reuse the execution context returned by that read as required by the tool schema.
+- When you have done and confirmed an item, call `mark_checklist` with both `section` = the full `checklist.sections[].id` and `item` = that section's full `items[].id`, plus the required execution context. Copy both ids unchanged, including prefixes and suffixes: the category name is not a section id. Verify that the mark succeeds and the next section read records it; on validation failure, re-read the schema and section rather than shortening ids or abandoning the checklist.
 - If you did something before you read its section, read the section and mark what you already did and confirmed.
 - Before you move on to the next part of the flight, read the section you are finishing and mark every item you did and confirmed. Leave an item unmarked only if you did not do it or could not confirm it, and say so.
 - Never mark an item you did not do, and never mark a whole section in one go.

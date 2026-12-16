@@ -1,6 +1,6 @@
 ---
 name: fmc-setup
-description: Check or enter the route and performance data in the Zibo 737-800X FMC through the CDU: reference airport, IRS position, route, SID, STAR, approach, activation, discontinuities, PERF INIT and TAKEOFF REF. Use when the FMC has no route, the route or performance data look wrong, or before takeoff.
+description: "Check or enter the route and performance data in the Zibo 737-800X FMC through the CDU: reference airport, IRS position, route, SID, STAR, approach, activation, discontinuities, PERF INIT and TAKEOFF REF. Use when the FMC has no route, the route or performance data look wrong, or before takeoff."
 ---
 
 # FMC setup

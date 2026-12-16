@@ -5,7 +5,7 @@ description: Land the Zibo 737-800X with a proper dual-autopilot ILS autoland. U
 
 # Landing — ILS autoland
 
-Tools: autopilot buttons are `cockpit_mcp_and_autopilot`, radios are `cockpit_radios_and_ils`, gear/flaps/autobrake/speedbrake are `cockpit_brakes_flaps_and_gear`, go-around is `to-ga-left` in `cockpit_engines_and_thrust`. Readings come from `read_reading` / `read_group`. The client may prefix tool names with the server name. What not to press once on final is in `ils-final-hands-off`; this skill is the setup and the sequence. Set the flight phase with `set_run_phase`: `approach` when you start the ILS, `landing` on final, `arrived` once stopped.
+Tools: autopilot buttons are `cockpit_mcp_and_autopilot`, radios are `cockpit_radios_and_ils`, gear/flaps/autobrake/speedbrake are `cockpit_brakes_flaps_and_gear`, go-around is `to-ga-left` in `cockpit_engines_and_thrust`. Start each scan with `read_flight_deck_indications`; use `read_reading` / `read_group` for additional details. The client may prefix tool names with the server name. What not to press once on final is in `ils-final-hands-off`; this skill is the setup and the sequence. The simulator tracks the flight phase automatically; a `landing` phase is not proof of runway proximity or a stable approach.
 
 ## Autoland is not an ILS with one autopilot
 
@@ -19,7 +19,7 @@ Set up and read back each item:
 2. **Course 1 and Course 2** on the published inbound ILS course: `set-nav-1-course` and `set-nav-2-course`; read `nav-1-course` and `nav-2-course`.
 3. **MCP altitude**: normally the missed-approach altitude once established on the glideslope, according to the procedure you fly (`set-altitude`). Do not set it above you earlier than the procedure allows, and see `ils-final-hands-off` for when it is safe.
 4. **A/T ARM** on and **flight directors** on. `a-t-arm-toggle` and `flight-director-toggle` flip each press: read `get_function_states` first.
-5. **Configured and slowing** for the approach: flaps to schedule, then landing speed set once (`set-speed`).
+5. **Configured and slowing** for the approach: obtain VREF from FMC APPROACH REF for the current weight and intended landing flaps; use VREF plus the appropriate correction as the target, not an intermediate intercept speed. Extend flaps to schedule and verify that actual IAS follows the selected speed.
 
 You may still be flying LNAV/VNAV, HDG SEL or LVL CHG. The ILS takes over when you arm and capture APP.
 
@@ -46,15 +46,17 @@ Read `flight-instruments.height-agl` and the group `mcp-and-autopilot`. This is 
 
 On the real PFD **SINGLE CH** disappears and **LAND 3** (or FLARE armed) appears. The MCP server has **no reading for that annunciation**, so you cannot see it: rely on the FMA readings and the CMD lights. Do not continue expecting an autoland if FLARE is not armed or one CMD is off. **FLARE must be armed by 350 ft radio altitude**; if it is not, treat it as an autoland failure and go around.
 
-## 1,000 to 500 ft
+## Stabilised gate — by 1,000 ft AGL
 
-Do not touch the MCP modes: no `lnav`, `vnav`, `hdg-sel`, `v-s`, `lvl-chg`. Leave the autopilot in `VOR/LOC` + `G/S`. Finish configuring normally:
+Complete configuration before this gate, not between 1,000 and 500 ft. Require active `VOR/LOC` + `G/S`, deviations near centre, IAS at the VREF-based target without an uncorrected downward trend, and a normal final descent no greater than about 1,000 ft/min. Do not touch the MCP modes: no `lnav`, `vnav`, `hdg-sel`, `v-s`, `lvl-chg`. Verify:
 
-- Gear down (`gear` with value 2) and landing flaps (`flaps` with value 30 or 40).
+- Gear down (`gear` with value 2): all three `*-gear-down` readings true and all transit indications clear, not just the handle down. Landing flaps (`flaps` with value 30 or 40) in position.
 - Speed at VREF plus the appropriate correction (one `set-speed`).
 - `speedbrake` with value 1 (arm).
 - Autobrake selected (`autobrake` with value 2, 3 or 4 for settings 1, 2 or 3); read `autobrake-position`.
-- Autothrottle still engaged (`fma-autothrottle`).
+- Autothrottle controlling speed: verify the active `fma-autothrottle`, actual IAS trend and thrust response. ARM or `selected-speed` alone does not maintain speed; if the FMA is blank and IAS is falling, add thrust and go around instead of waiting for the speed selector to work.
+
+If a gate check fails, or deteriorates later, go around before troubleshooting. Do not cycle the gear or attempt manual extension while continuing a low descent; establish safe terrain clearance and a stable flight path first. A gear indication changing after a hard contact may be damage, not a selector problem.
 
 ## Flare and thrust retard (hands off)
 
@@ -78,7 +80,7 @@ Autoland keeps the airplane on the centreline but is not a taxi system. You own 
 
 ## Vacate the runway
 
-Steer on the ground with the rudder control: turn `flight-controls.joystick-override` on first (toggle: read the state), then `set-rudder-control` / `rudder-control` with a small ratio (the sign moves the nose left or right: check `heading` after the first input and correct), and return it to 0 to go straight. Control speed with `throttle` and `brakes` (`ground-speed` should be slow, about 10 to 20 kt, before any turn). Follow the chart for the exit, keep to the centreline until you turn, and stop with the parking brake (`parking-brake-toggle`, read the state first) clear of the runway. Then report where you are and set the phase to `arrived`.
+Steer on the ground with the rudder control: turn `flight-controls.joystick-override` on first (toggle: read the state), then `set-rudder-control` / `rudder-control` with a small ratio (the sign moves the nose left or right: check `heading` after the first input and correct), and return it to 0 to go straight. Control speed with `throttle` and `brakes` (`ground-speed` should be slow, about 10 to 20 kt, before any turn). Follow the chart for the exit, keep to the centreline until you turn, and stop with the parking brake (`parking-brake-toggle`, read the state first) clear of the runway. Then report where you are; the phase updates automatically.
 
 ## Go around
 
