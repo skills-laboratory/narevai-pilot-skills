@@ -86,6 +86,7 @@ The flight is scored on the checklist items you mark with `mark_checklist`, so a
 
 - Read a section with `read_checklist` (`category`) when you reach that part of the flight. The first scoped read returns `user_id`, `run_id` and `execution_id`; reuse them.
 - When you have done an item and seen the confirmation (a reading, `verified: true`, or the FMA), mark it at once with `mark_checklist` (`section`, `item`). Do not wait and do not batch it for later.
+- Checklist writes must be serial: wait for each `mark_checklist` or `activate_checklist` result before sending another; concurrent writes can conflict. If the checklist changed, refresh with `read_checklist` and retry only still-open, confirmed items using the current execution and version fields supported by the schema. Do not invent sequencing arguments such as `wait_for_previous`.
 - If you did something before you read its section, read the section and mark what you already did and confirmed.
 - Before you move on to the next part of the flight, read the section you are finishing and mark every item you did and confirmed. Leave an item unmarked only if you did not do it or could not confirm it, and say so.
 - Never mark an item you did not do, and never mark a whole section in one go.

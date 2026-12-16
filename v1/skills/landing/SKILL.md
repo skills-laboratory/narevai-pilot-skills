@@ -58,7 +58,7 @@ Do not touch the MCP modes: no `lnav`, `vnav`, `hdg-sel`, `v-s`, `lvl-chg`. Leav
 
 ## Flare and thrust retard (hands off)
 
-Do nothing with the controls. You must **not** try to flare or pull the throttles yourself.
+Do nothing with the controls. You must **not** try to flare or pull the throttles yourself. Hands off does not mean ending the flight: keep reading the flight deck through touchdown and rollout, then complete the after-landing procedure. A captured ILS or an automatic phase change is not a completion check.
 
 1. About **50 ft**: the AFDS flares automatically. `fma-pitch` changes from `G/S` to `FLARE` and the flight director bars retract. Do not disconnect the autopilot.
 2. About **27 ft**: the autothrottle retards the thrust levers toward idle during the flare.
@@ -78,7 +78,15 @@ Autoland keeps the airplane on the centreline but is not a taxi system. You own 
 
 ## Vacate the runway
 
-Steer on the ground with the rudder control: turn `flight-controls.joystick-override` on first (toggle: read the state), then `set-rudder-control` / `rudder-control` with a small ratio (the sign moves the nose left or right: check `heading` after the first input and correct), and return it to 0 to go straight. Control speed with `throttle` and `brakes` (`ground-speed` should be slow, about 10 to 20 kt, before any turn). Follow the chart for the exit, keep to the centreline until you turn, and stop with the parking brake (`parking-brake-toggle`, read the state first) clear of the runway. Then report where you are and set the phase to `arrived`.
+Steer on the ground with the rudder control: turn `flight-controls.joystick-override` on first (toggle: read the state), then `set-rudder-control` / `rudder-control` with a small ratio (the sign moves the nose left or right: check `heading` after the first input and correct), and return it to 0 to go straight. Control speed with `throttle` and `brakes` (`ground-speed` should be slow, about 10 to 20 kt, before any turn). Follow the chart for the exit, keep to the centreline until you turn, and stop with the parking brake (`parking-brake-toggle`, read the state first) clear of the runway. Complete the checks below before reporting completion.
+
+## After-landing procedure
+
+Do not start cleanup during high-speed rollout; stopping and steering come first. Once clear of the runway and safely stopped:
+
+1. Read `read_checklist` with category `after_landing` again, and activate its section as required. An earlier preview does not record completion.
+2. Follow the returned checklist: autobrake OFF, speedbrake down, probe heat OFF, exterior lights as needed, engine start switches OFF (not engine fuel levers), weather radar OFF, flaps up, and transponder as needed. Use the documented controls, verify each resulting indication, and `mark_checklist` one confirmed item at a time. If a control or indication is unavailable, leave that item open and report it rather than inventing a setting or marking it done.
+3. Read the section again to confirm all verified items were recorded, then perform the final warning check below. Before ending, verify `on-ground` true, `ground-speed` zero and parking brake set; report any remaining open items and the actual stopping location.
 
 ## Final warning check
 
