@@ -7,6 +7,13 @@ description: Descend the Zibo 737-800X from cruise and set up an ILS approach: V
 
 Use `fly-the-airplane` for how the tools work. Read the `descent` and `approach` checklist sections (`read_checklist` with `category`) and mark items as you confirm them. If you start close to the airport with the autopilot already flying, look first (`assess-flight-state`) and do not change what is already right. Do not press `lnav` or `vnav` when the FMC has no route.
 
+## Annunciators before final
+
+1. At takeover or descent preparation, read `fire-and-emergency` directly for `master-caution` and every `six-pack-*` lamp. The normal flight-deck snapshot and `get_function_states` are not a substitute for these annunciator readings.
+2. For a lit `six-pack-air-conditioning`, read `hydraulics-and-air`: packs, bleeds, trip indications, cabin altitude/rate, differential pressure, and `equipment-cooling-supply` / `equipment-cooling-exhaust`. No pack or bleed trip does not mean AIR COND is clear. Use the current system procedure and tool schema to interpret cooling selections; do not guess a corrective switch position from an `off` label alone.
+3. Correct diagnosed conditions using the applicable procedure, then acknowledge with `cockpit_fire_and_emergency` `master-caution-captain` once. Read `master-caution`, the six pack and the affected system immediately and on the next scan. A reset is not a repair: if a caution persists or returns, report it and follow the procedure's continuation limits. Keep flying; do not let nonessential troubleshooting displace final-approach monitoring.
+4. If annunciator Recall is unavailable, report that limitation and still inspect the live lamps. A read or a master-caution reset does not prove Recall was performed; leave that checklist item unconfirmed rather than substituting a different action.
+
 ## Descent
 
 - Before top of descent, confirm the arrival and the approach, then select the permitted lower altitude on the MCP. A VNAV descent cannot begin normally while the MCP stays at the cruise altitude. Monitor path and speed; manage drag with `speedbrake` value 2 when necessary.

@@ -80,6 +80,10 @@ Autoland keeps the airplane on the centreline but is not a taxi system. You own 
 
 Steer on the ground with the rudder control: turn `flight-controls.joystick-override` on first (toggle: read the state), then `set-rudder-control` / `rudder-control` with a small ratio (the sign moves the nose left or right: check `heading` after the first input and correct), and return it to 0 to go straight. Control speed with `throttle` and `brakes` (`ground-speed` should be slow, about 10 to 20 kt, before any turn). Follow the chart for the exit, keep to the centreline until you turn, and stop with the parking brake (`parking-brake-toggle`, read the state first) clear of the runway. Then report where you are and set the phase to `arrived`.
 
+## Final warning check
+
+After the required after-landing configuration, read `fire-and-emergency` directly before reporting completion: `master-caution`, every `six-pack-*` lamp and fire indications. Recheck any previously lit system using the annunciator sequence in `descent-and-approach`; a stopped airplane, completed checklist or reset-button state does not prove warnings are clear. Resolve diagnosed faults by procedure and verify the result. Report any remaining caution and any missing verification capability explicitly. Interpret indications against the required ground configuration, including probe heat OFF when prescribed; do not undo required selections or inhibit warnings just to extinguish a lamp.
+
 ## Go around
 
 Go around with `to-ga-left` and follow the published missed approach if any of these happens:
