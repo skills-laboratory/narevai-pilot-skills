@@ -1,11 +1,20 @@
 ---
 name: descent-and-approach
-description: Descend the Zibo 737-800X from cruise and set up an ILS approach: VNAV or LVL CHG descent, speed and drag, altimeter at the transition, ILS tuning and identification, intercept from below, gear and flaps for a stabilised final. Use from top of descent until LOC and G/S are captured, or when you start within about 25 nm of the airport.
+description: "Descend the Zibo 737-800X from cruise and set up an ILS approach: VNAV or LVL CHG descent, speed and drag, altimeter at the transition, ILS tuning and identification, intercept from below, gear and flaps for a stabilised final. Use from top of descent until LOC and G/S are captured, or when you start within about 25 nm of the airport."
 ---
 
 # Descent and approach
 
-Use `fly-the-airplane` for how the tools work. Read the `descent` and `approach` checklist sections (`read_checklist` with `category`) and mark items as you confirm them. If you start close to the airport with the autopilot already flying, look first (`assess-flight-state`) and do not change what is already right. Do not press `lnav` or `vnav` when the FMC has no route.
+Use `fly-the-airplane` for how the tools work. Read the `descent` and `approach` checklist sections (`read_checklist` with `category`) and mark items as you confirm them. Also read `landing` and its checklist before intercept, so conditional configuration checks are ready when needed. If you start close to the airport with the autopilot already flying, look first (`assess-flight-state`) and do not change what is already right. Do not press `lnav` or `vnav` when the FMC has no route.
+
+## Arrival preparation before intercept
+
+Use the stable, level approach segment for outstanding preparation, including when taking over in the air:
+
+- Perform the checklist's system-annunciator recall, inspect the indications and address or report warnings before marking it.
+- Read the FMC APPROACH REF page, select the landing flap/VREF for the actual landing weight, enter or accept the selection and read the page back. Scratchpad text or an MCP speed selection is not a completed VREF entry. Use that VREF plus the applicable correction for the landing-speed target, not a fixed speed from another approach.
+- Complete and mark the applicable approach items: landing lights, passenger signs, QNH and any required RNP update. Evaluate conditional flap-inhibit and RNP items against the selected approach; do not inhibit warnings or invent an RNP just to complete a checkbox.
+- Match minimums to the chart: a BARO decision altitude is feet AMSL; a RADIO decision height is height above the surface. Check the EFIS action's units/range and read back the mode and value. If a charted BARO altitude is rejected by `decision-height`, find a supported BARO control or report the limitation; do not switch to RADIO with an arbitrary lower height or mark the rejected setting as complete. If the required minimum cannot be set, retain the published altitude for monitoring and do not continue below it without the required visual references.
 
 ## Descent
 
@@ -23,7 +32,7 @@ Use `fly-the-airplane` for how the tools work. Read the `descent` and `approach`
 - The localizer and glideslope appear only near the final course and within about 25 nm of the runway. An empty ident, `nav-1-localizer` 0.0 and `nav-1-glideslope-flag` 1 farther out or off the course are normal, not a fault. Do not stop the flight because of them: navigate with the FMC (`LEGS`, PROG `DTG`) and check the radio again once you are established on the final course.
 - `height-agl` is the height above the terrain directly below, not above the runway. Over high ground it is smaller than altitude minus the field elevation. Use altitude (QNH) against the chart altitudes, and `height-agl` only near the field.
 - A radio course may not set (the reading stays 0) and `nav-1-dme` may not track distance. Read the course back; if it will not set, treat the intercept as suspect and watch the localizer dots. Use the FMC PROG `DTG` or `latitude` / `longitude` for distance.
-- Set minimums, the landing lights and signs and the autobrake the checklist asks for.
+- Verify the prepared minimums, lights and signs, and select and read back the checklist's autobrake setting.
 
 ## Intercept and configure
 

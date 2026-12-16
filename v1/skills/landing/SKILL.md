@@ -13,6 +13,8 @@ A coupled ILS with a single autopilot (CMD A only) tracks LOC and G/S down to mi
 
 ## Before intercepting the ILS
 
+Read `read_checklist` with `category: "landing"` now, including both ILS sections. Keep their item identifiers available through capture; acknowledge each condition as it is verified, not in a batch after stopping. Reconcile outstanding `descent` and `approach` preparation before arming APP.
+
 Set up and read back each item:
 
 1. **Nav 1 and Nav 2** on the same ILS frequency: `set-nav-1-standby-frequency` / `set-nav-2-standby-frequency`, then `nav-1-swap` / `nav-2-swap`. Frequency, identifier and course come from the chart (`list_documents` / `read_document`), never from memory. Verify `radios-and-ils.nav-1-ident` and `nav-2-ident` match the chart.
@@ -31,6 +33,12 @@ You may still be flying LNAV/VNAV, HDG SEL or LVL CHG. The ILS takes over when y
 4. **Glideslope captures**, normally from below: `fma-pitch` becomes `G/S` and the descent begins. You now have a coupled ILS, but not yet an autoland.
 
 Do not intercept the glideslope from above and do not press APP repeatedly; if the capture does not happen, go around rather than experiment.
+
+## Checklist at glide slope alive and capture
+
+- Mark APP arming and localizer capture from the FMA evidence as they occur.
+- At glide slope alive, select gear down and verify all three down indications; select flaps 15 within limits. Set both engine start switches to CONT (`cockpit_engine_start`, `engine-1-start` and `engine-2-start`, value 2) and read back `engine-start`. Arm the speedbrake and check its separate ARMED indication if exposed; the lever alone does not confirm that lamp.
+- At confirmed G/S capture, select the directed landing flaps and, once descent is established, set the published missed-approach altitude. Read back flap position, selected altitude and continued G/S, then mark those items. Keep the hands-off mode rules in `ils-final-hands-off`.
 
 ## Second autopilot
 
@@ -79,6 +87,10 @@ Autoland keeps the airplane on the centreline but is not a taxi system. You own 
 ## Vacate the runway
 
 Steer on the ground with the rudder control: turn `flight-controls.joystick-override` on first (toggle: read the state), then `set-rudder-control` / `rudder-control` with a small ratio (the sign moves the nose left or right: check `heading` after the first input and correct), and return it to 0 to go straight. Control speed with `throttle` and `brakes` (`ground-speed` should be slow, about 10 to 20 kt, before any turn). Follow the chart for the exit, keep to the centreline until you turn, and stop with the parking brake (`parking-brake-toggle`, read the state first) clear of the runway. Then report where you are and set the phase to `arrived`.
+
+## After-landing checklist
+
+After safe deceleration, read `read_checklist` with `category: "after_landing"` if listed. Once clear of the runway, perform each applicable item, verify and mark it, then review category progress before reporting completion. Do not interrupt rollout or retract flaps and spoilers on the runway just to mark items. If the task explicitly requires stopping on the runway, honor that endpoint: perform only work appropriate there, and report clearance-dependent items as pending rather than silently omitting the category or taxiing beyond the task.
 
 ## Go around
 

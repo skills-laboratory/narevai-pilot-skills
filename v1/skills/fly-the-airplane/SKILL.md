@@ -84,12 +84,14 @@ Guarded and irreversible functions are in `fire-and-emergency`. Do not use them 
 
 The flight is scored on the checklist items you mark with `mark_checklist`, so a done item that is not marked counts as missed.
 
-- Read a section with `read_checklist` (`category`) when you reach that part of the flight. The first scoped read returns `user_id`, `run_id` and `execution_id`; reuse them.
+- At takeover, use `list_checklist_categories` to identify the applicable phases, including `after_landing` when present. Read each section with `read_checklist` (`category`) before its conditional actions; do not first read the ILS checklist after touchdown. The first scoped read returns `user_id`, `run_id` and `execution_id`; reuse them.
 - When you have done an item and seen the confirmation (a reading, `verified: true`, or the FMA), mark it at once with `mark_checklist` (`section`, `item`). Do not wait and do not batch it for later.
-- If you did something before you read its section, read the section and mark what you already did and confirmed.
-- Before you move on to the next part of the flight, read the section you are finishing and mark every item you did and confirmed. Leave an item unmarked only if you did not do it or could not confirm it, and say so.
+- If you did something before you read its section, mark it only with evidence that its condition was met at the required time. Final configuration alone does not prove an earlier conditional check; never replay approach configurations on the ground to fill gaps.
+- Before moving to the next phase, reread the section and reconcile its completed/total count. Do and verify any outstanding applicable preparation while workload permits; keep conditional items pending until their trigger. Identify inapplicable or blocked items explicitly rather than marking them for credit.
 - Never mark an item you did not do, and never mark a whole section in one go.
 - Marks record your acknowledgement, not the simulator state, so keep reading the airplane as usual.
+- If a required indication or control is unavailable, check `list_readings`, `get_function_states` and the tool schema, then `report_issue` if it is still missing. A lever position does not prove a separate annunciator check.
+- Before the final report, review category progress again, including applicable after-landing work. Report unresolved items and tool limitations; do not assume that touchdown or a mark means the procedure is complete.
 
 ## Related skills
 
