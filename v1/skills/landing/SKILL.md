@@ -73,12 +73,17 @@ Autoland keeps the airplane on the centreline but is not a taxi system. You own 
 1. **Speedbrakes**: verify they deployed (`brakes-flaps-and-gear.speedbrake-lever` close to fully up; the armed lever deploys on touchdown).
 2. **Reverse thrust**: `cockpit_engines_and_thrust` action `reverse-thrust` holds maximum reverse for 5 seconds, then releases to idle. Repeat while `flight-instruments.ground-speed` is above about 60 kt and watch `engines-and-thrust.reverser-left` and `reverser-right`; stop reversing at about 60 kt. Do not call it in the air.
 3. **Autobrake** slows the airplane (`autobrake-position` shows the setting). Do not use `brakes` straight away, because manual braking can disarm it. Use `brakes` (3 s regular) or `brakes-max` in `cockpit_brakes_flaps_and_gear` only if the airplane is not decelerating enough.
-4. **Disconnect the autopilot** with `ap-disconnect` in `cockpit_mcp_and_autopilot` once the airplane is slow and straight on the centreline. Do not use it on approach; to give up an approach use `to-ga-left`.
+4. **Disconnect the autopilot** with `ap-disconnect` in `cockpit_mcp_and_autopilot` once the airplane is slow and straight on the centreline. Verify both CMD lights off, then check any available disengagement-warning indications; CMD off alone does not prove warnings are clear. Do not use it on approach; to give up an approach use `to-ga-left`.
 5. Read `ground-speed`, `fma-roll` and the CMD lights between steps.
 
 ## Vacate the runway
 
 Steer on the ground with the rudder control: turn `flight-controls.joystick-override` on first (toggle: read the state), then `set-rudder-control` / `rudder-control` with a small ratio (the sign moves the nose left or right: check `heading` after the first input and correct), and return it to 0 to go straight. Control speed with `throttle` and `brakes` (`ground-speed` should be slow, about 10 to 20 kt, before any turn). Follow the chart for the exit, keep to the centreline until you turn, and stop with the parking brake (`parking-brake-toggle`, read the state first) clear of the runway. Then report where you are and set the phase to `arrived`.
+
+## Final warning check
+
+- Once stopped at the task's endpoint and the applicable `after_landing` checklist actions are verified, read `fire-and-emergency` for `master-caution`, fire indications and the six-pack lamps, plus any other exposed warning annunciators (`list_readings` to discover them). The broad `read_flight_deck_indications` scan does not include this group; a descent recall is not a final warning check after disconnecting automation and changing configuration.
+- For each active warning, inspect the affected system and follow its documented procedure: correct a fault when required, acknowledge/reset with the documented control when appropriate, then read the warning again. Do not re-engage CMD to silence a disconnect warning, inhibit GPWS to hide an alert, or undo required after-landing configuration merely to extinguish an expected indication. Explain expected indications; report unresolved warnings or missing controls/readbacks with `report_issue` and in the closing report rather than claiming warnings are clear.
 
 ## Go around
 
