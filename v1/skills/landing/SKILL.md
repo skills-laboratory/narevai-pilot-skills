@@ -46,6 +46,8 @@ With CMD A flying the coupled approach and APP armed, use **`cmd-b-hold` once** 
 
 ## Checks at about 1,500 ft radio altitude
 
+Keep the monitoring loop active through touchdown and stopping; **hands off means no unnecessary control changes, not no readings**. Do not end the turn with a status report or wait for the user to resume while the airplane is descending. Take successive `read_flight_deck_indications` snapshots only a few seconds apart on final, allowing for model and tool latency; shorten the interval near a verification gate, minima, flare or touchdown. For an altitude gate, estimate time remaining as 60 × feet to the gate / descent rate in ft/min, using the same altitude reference for both heights, and read again well before that time expires. Never replace live checks with a long wait or infer a missed airborne check from a successful landing.
+
 Read `flight-instruments.height-agl` and the group `mcp-and-autopilot`. This is the autoland verification point; the second autopilot's pitch channel becomes active and the dual-channel checks run:
 
 - `fma-roll` `VOR/LOC` and `fma-pitch` `G/S` (captured).

@@ -11,10 +11,18 @@ Use `fly-the-airplane` for how the tools work. Read the `descent` and `approach`
 
 Use the stable, level approach segment for outstanding preparation, including when taking over in the air:
 
-- Perform the checklist's system-annunciator recall, inspect the indications and address or report warnings before marking it.
-- Read the FMC APPROACH REF page, select the landing flap/VREF for the actual landing weight, enter or accept the selection and read the page back. Scratchpad text or an MCP speed selection is not a completed VREF entry. Use that VREF plus the applicable correction for the landing-speed target, not a fixed speed from another approach.
+- Perform the checklist's system-annunciator recall before intercept. Discover the recall action in the cockpit schema and inspect the `fire-and-emergency` system annunciators before and after it; simply resetting Master Caution is not recall. Address or report recalled warnings before marking the item. If the recall control or indication is unavailable, report the specific limitation and leave the item pending rather than silently omitting it.
+- Complete the weight-dependent APPROACH REF setup below. Scratchpad text or an MCP speed selection is not a completed VREF entry.
 - Complete and mark the applicable approach items: landing lights, passenger signs, QNH and any required RNP update. Evaluate conditional flap-inhibit and RNP items against the selected approach; do not inhibit warnings or invent an RNP just to complete a checkbox.
 - Match minimums to the chart: a BARO decision altitude is feet AMSL; a RADIO decision height is height above the surface. Check the EFIS action's units/range and read back the mode and value. If a charted BARO altitude is rejected by `decision-height`, find a supported BARO control or report the limitation; do not switch to RADIO with an arbitrary lower height or mark the rejected setting as complete. If the required minimum cannot be set, retain the published altitude for monitoring and do not continue below it without the required visual references.
+
+## APPROACH REF weight and VREF
+
+The airplane's `takeoff-data.gross-weight` and `fuel-total` readings are in kilograms, but this FMC uses **thousands of pounds**, as in `fmc-setup`. Convert current gross weight with **kg × 2.2046 / 1000**, not kg / 1000; a rejected metric entry is not evidence that VREF entry is unsupported.
+
+If APPROACH REF shows a blank gross weight and VREF dashes, clear the scratchpad completely, enter the converted current gross weight at the displayed GROSS WT line and read the page back. If weight remains unavailable, use only the PERF INIT weight step in `fmc-setup`: ZFW = (gross weight − fuel) × 2.2046 / 1000, then return to APPROACH REF and verify gross weight. Do not rebuild a route or repeat ground preparation just to obtain landing data.
+
+Select the computed VREF for the intended landing flap setting, enter the selected flap/speed pair on the displayed FLAP/SPD line and read it back before marking VREF. Use VREF plus the applicable documented correction for the approach target. If correctly entered weight still produces no VREF, obtain approved weight/flap performance data or report the unresolved limitation; do not label an arbitrary conservative speed as computed VREF.
 
 ## Descent
 
