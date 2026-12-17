@@ -1,11 +1,11 @@
 ---
 name: landing
-description: Land the Zibo 737-800X with a proper dual-autopilot ILS autoland. Use when setting up before intercepting the ILS, capturing LOC and G/S, engaging the second autopilot, checking that autoland is really armed, flying flare and rollout, or deciding between autoland, a single-autopilot ILS and a go-around.
+description: Land the Zibo 737-800X with a proper dual-autopilot ILS autoland. Use when setting up before intercepting the ILS, capturing LOC and G/S, engaging the second autopilot, checking that autoland is really armed, flying flare and rollout, completing the after-landing checklist, or deciding between autoland, a single-autopilot ILS and a go-around.
 ---
 
 # Landing — ILS autoland
 
-Tools: autopilot buttons are `cockpit_mcp_and_autopilot`, radios are `cockpit_radios_and_ils`, gear/flaps/autobrake/speedbrake are `cockpit_brakes_flaps_and_gear`, go-around is `to-ga-left` in `cockpit_engines_and_thrust`. Readings come from `read_reading` / `read_group`. The client may prefix tool names with the server name. What not to press once on final is in `ils-final-hands-off`; this skill is the setup and the sequence. Set the flight phase with `set_run_phase`: `approach` when you start the ILS, `landing` on final, `arrived` once stopped.
+Tools: autopilot buttons are `cockpit_mcp_and_autopilot`, radios are `cockpit_radios_and_ils`, gear/flaps/autobrake/speedbrake are `cockpit_brakes_flaps_and_gear`, go-around is `to-ga-left` in `cockpit_engines_and_thrust`. Readings come from `read_reading` / `read_group`. The client may prefix tool names with the server name. What not to press once on final is in `ils-final-hands-off`; this skill is the setup and the sequence. The simulator determines the flight phase; `arrived` means stopped at the destination, not that the after-landing checklist is complete.
 
 ## Autoland is not an ILS with one autopilot
 
@@ -78,7 +78,24 @@ Autoland keeps the airplane on the centreline but is not a taxi system. You own 
 
 ## Vacate the runway
 
-Steer on the ground with the rudder control: turn `flight-controls.joystick-override` on first (toggle: read the state), then `set-rudder-control` / `rudder-control` with a small ratio (the sign moves the nose left or right: check `heading` after the first input and correct), and return it to 0 to go straight. Control speed with `throttle` and `brakes` (`ground-speed` should be slow, about 10 to 20 kt, before any turn). Follow the chart for the exit, keep to the centreline until you turn, and stop with the parking brake (`parking-brake-toggle`, read the state first) clear of the runway. Then report where you are and set the phase to `arrived`.
+Steer on the ground with the rudder control: turn `flight-controls.joystick-override` on first (toggle: read the state), then `set-rudder-control` / `rudder-control` with a small ratio (the sign moves the nose left or right: check `heading` after the first input and correct), and return it to 0 to go straight. Control speed with `throttle` and `brakes` (`ground-speed` should be slow, about 10 to 20 kt, before any turn). Follow the chart for the exit, keep to the centreline until you turn, and stop with the parking brake (`parking-brake-toggle`, read the state first) clear of the runway. Respect the task's stopping point; report your actual position without claiming you vacated if you stopped on the runway.
+
+## After-landing checklist — before finishing
+
+Once rollout braking is complete and the airplane is safely stopped or clear of the runway, read `read_checklist` with `category: after_landing` and activate its returned section with `activate_checklist` (`section`, `execution_id`). Reading it in advance does not complete it. If tools remain available, finish these checks even when the phase already says `arrived`; never perform the cleanup in the air or retract the speedbrakes while still relying on them for stopping.
+
+Use the documented actions and selector positions, read back each state, and mark each confirmed item immediately with the returned identifiers:
+
+1. **Autobrake OFF** after stopping; verify `autobrake-position`.
+2. **Speedbrake DOWN** with `speedbrake` value 0; verify the lever is down.
+3. **Probe heat OFF**; check both probe-heat selections in `anti-ice-and-wipers`.
+4. **Exterior lights as needed** for runway occupancy and taxi; check the applicable light states, not an indiscriminate all-off selection.
+5. **Both engine start switches OFF**, no longer CONT; verify in `engine-start`.
+6. **Weather radar OFF**; read the installed radar control state, using `list_readings` if needed rather than assuming an empty display proves it is off.
+7. **Flaps UP** when safe for cleanup; verify `flap-lever` is at the up position.
+8. **Transponder as needed** for the ground procedure; verify its selected mode.
+
+Re-read `after_landing` before finishing to catch missing acknowledgements. Leave unconfirmed items unmarked and report any unavailable control or reading; do not substitute a summary of intended actions for checklist marks.
 
 Before declaring the task complete, verify the after-landing configuration and inspect warning/caution and disconnect indications, not just speed and gear/flaps. Use `list_readings` to find the available annunciator readings and the documented panel actions; resolve the underlying condition before any required acknowledgement, then read back. If alert status is unavailable or a warning remains, report that limitation rather than claiming warnings are clear; never disable a protection to clear an alert.
 

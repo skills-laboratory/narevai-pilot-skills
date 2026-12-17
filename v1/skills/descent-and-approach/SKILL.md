@@ -29,7 +29,9 @@ Use `fly-the-airplane` for how the tools work. Read the `descent` and `approach`
 - The localizer and glideslope appear only near the final course and within about 25 nm of the runway. An empty ident, `nav-1-localizer` 0.0 and `nav-1-glideslope-flag` 1 farther out or off the course are normal, not a fault. Do not stop the flight because of them: navigate with the FMC (`LEGS`, PROG `DTG`) and check the radio again once you are established on the final course.
 - `height-agl` is the height above the terrain directly below, not above the runway. Over high ground it is smaller than altitude minus the field elevation. Use altitude (QNH) against the chart altitudes, and `height-agl` only near the field.
 - A radio course may not set (the reading stays 0) and `nav-1-dme` may not track distance. Read the course back; if it will not set, treat the intercept as suspect and watch the localizer dots. Use the FMC PROG `DTG` or `latitude` / `longitude` for distance.
-- Set minimums, the landing lights and signs and the autobrake the checklist asks for.
+- Set and read back the chart minimums with their published reference. A barometric DA is an altitude on QNH; the parenthesized height above threshold is not an interchangeable radio-altimeter setting, especially over uneven terrain.
+- If a tool rejects the published barometric DA because of its range, report the control limitation and leave the minimums-setting item unconfirmed. Do not switch to RADIO or round the chart height to claim an equivalent setting. Brief and monitor the published DA on the QNH altimeter if continuing is permitted, going around at DA without the required visual references; an advisory radio callout does not replace that decision.
+- Set the landing lights and signs and the autobrake the checklist asks for.
 
 ## Intercept and configure
 
