@@ -82,7 +82,11 @@ Steer on the ground with the rudder control: turn `flight-controls.joystick-over
 
 ## Final warning check
 
-After the required `after_landing` procedure, including probe-heat selections, read `fire-and-emergency` again for `master-caution`, six-pack lamps and available warning indications. Identify and resolve faults using the indicated system's readings before acknowledging cautions with `master-caution-captain`; read back to confirm they stay cleared. Keep required ground configuration and report any expected advisory or unresolved warning with its cause, rather than suppressing protection or claiming all warnings are clear. A completed checklist or stopped airplane does not replace this scan.
+Before the completion report, after the required `after_landing` selections:
+
+1. `read_group` on `fire-and-emergency` and record the actual `master-caution` value and any exposed system annunciators. Do this even if Recall was unavailable during descent; neither a stopped airplane nor a completed checklist verifies warnings.
+2. Capture active indications and check the related system readings before any acknowledgment. Correct actual faults, then use the documented caution acknowledgment if available (`master-caution-captain` where exposed) and read back after the selections settle. Do not assume individual six-pack readings exist or infer a warning's cause from switch positions alone. Keep the required ground configuration, including probe heat as specified; do not undo it just to extinguish an indication.
+3. Include the observed caution state in the completion report. If a warning persists, state the indication, known cause and actions taken; if its cause or required reading/reset is unavailable, report that limitation rather than claim warnings are clear. Do not repeatedly reset an unexplained caution.
 
 ## Go around
 
