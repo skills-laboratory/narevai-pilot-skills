@@ -20,6 +20,8 @@ Learned the hard way on an ILS Y 35 approach: the airplane was descending on the
 
 ## Hard rules on final
 
+Hands off means no unnecessary mode changes, not unattended flight. Below about 1,000 ft, keep cycling `read_flight_deck_indications` without long waits or unrelated work. Use fresh altitude, vertical speed and trends to read again comfortably before the next gate (FLARE arming, published minima, flare or touchdown), allowing for tool and model latency. Do not wait for a minimums alert to make the landing decision. Continue the scan through touchdown and deceleration until stopped; a verified autoland does not replace monitoring the landing roll.
+
 Once **VOR/LOC** is active and **G/S** is armed or active:
 
 | Do | Do not |

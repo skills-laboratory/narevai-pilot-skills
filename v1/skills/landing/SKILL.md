@@ -20,6 +20,7 @@ Set up and read back each item:
 3. **MCP altitude**: normally the missed-approach altitude once established on the glideslope, according to the procedure you fly (`set-altitude`). Do not set it above you earlier than the procedure allows, and see `ils-final-hands-off` for when it is safe.
 4. **A/T ARM** on and **flight directors** on. `a-t-arm-toggle` and `flight-director-toggle` flip each press: read `get_function_states` first.
 5. **Configured and slowing** for the approach: flaps to schedule, then landing speed set once (`set-speed`).
+6. **Minima**: preserve the chart's reference. A barometric DA uses the QNH altimeter; the height above threshold in parentheses is not a radio-altimeter DH. If the minimums control rejects the DA or its setting cannot be confirmed, report the tool limitation rather than substitute RADIO. Retain the published DA as the decision gate using verified QNH altitude; go around if you cannot monitor it reliably or the required visual references are absent at DA. Dual CMD and FLARE armed do not waive minima.
 
 You may still be flying LNAV/VNAV, HDG SEL or LVL CHG. The ILS takes over when you arm and capture APP.
 
