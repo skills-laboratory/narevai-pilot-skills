@@ -7,6 +7,14 @@ description: Descend the Zibo 737-800X from cruise and set up an ILS approach: V
 
 Use `fly-the-airplane` for how the tools work. Read the `descent` and `approach` checklist sections (`read_checklist` with `category`) and mark items as you confirm them. If you start close to the airport with the autopilot already flying, look first (`assess-flight-state`) and do not change what is already right. Do not press `lnav` or `vnav` when the FMC has no route.
 
+## Complete the arrival checks before final
+
+- **System annunciator recall:** use the documented recall action and read the system annunciators. `read_flight_deck_indications` does not include warning status; find the dedicated readings with `list_groups` / `list_readings`. Identify and handle active warnings before acknowledging them. Normal FMA indications alone do not verify recall.
+- **APPROACH REF and VREF:** use `cockpit_fmc_cdu` `init-ref`, then read `fmc-cdu` to confirm APPROACH REF (use the labelled INDEX selection if needed). Verify gross weight, select the VREF for the intended landing flaps, enter or accept the flap/speed selection and read it back. Set the MCP target from that VREF plus the appropriate correction. Opening the page or selecting an MCP speed does not complete the VREF entry check.
+- **RNP as needed:** compare the procedure's navigation requirement with the FMC RNP setting and indicated navigation performance; change it only when required and verify the result. Deciding that no change is needed still requires this check.
+- **Conditional flap inhibit:** establish whether a flaps 15 landing is planned. For a normal flaps 30/40 landing, verify the planned configuration and normal flap-warning protection; do not select inhibit merely to complete a checklist. Record the verified applicability decision only as the checklist interface supports; otherwise report it as not applicable rather than claiming an inhibit action.
+- Re-read the descent and approach sections before final. Complete and verify outstanding applicable items, then mark each confirmed check; report anything that cannot be verified rather than silently skipping it.
+
 ## Descent
 
 - Before top of descent, confirm the arrival and the approach, then select the permitted lower altitude on the MCP. A VNAV descent cannot begin normally while the MCP stays at the cruise altitude. Monitor path and speed; manage drag with `speedbrake` value 2 when necessary.
