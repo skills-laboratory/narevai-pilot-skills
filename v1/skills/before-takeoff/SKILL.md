@@ -1,6 +1,6 @@
 ---
 name: before-takeoff
-description: Prepare the Zibo 737-800X on the ground for takeoff: verify weight-dependent data, flaps, trim, MCP settings, autobrake, speedbrake, transponder, rudder trim and Master Caution. Use when the engines are running and the airplane is on the ground before the brake release.
+description: "Prepare the Zibo 737-800X on the ground for takeoff: verify weight-dependent data, flaps, trim, MCP settings, autobrake, speedbrake, transponder, rudder trim and Master Caution. Use when the engines are running and the airplane is on the ground before the brake release."
 ---
 
 # Before takeoff

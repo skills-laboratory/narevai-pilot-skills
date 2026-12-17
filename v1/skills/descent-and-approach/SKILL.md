@@ -1,11 +1,17 @@
 ---
 name: descent-and-approach
-description: Descend the Zibo 737-800X from cruise and set up an ILS approach: VNAV or LVL CHG descent, speed and drag, altimeter at the transition, ILS tuning and identification, intercept from below, gear and flaps for a stabilised final. Use from top of descent until LOC and G/S are captured, or when you start within about 25 nm of the airport.
+description: "Descend the Zibo 737-800X from cruise and set up an ILS approach: VNAV or LVL CHG descent, speed and drag, altimeter at the transition, ILS tuning and identification, intercept from below, gear and flaps for a stabilised final. Use from top of descent until LOC and G/S are captured, or when you start within about 25 nm of the airport."
 ---
 
 # Descent and approach
 
 Use `fly-the-airplane` for how the tools work. Read the `descent` and `approach` checklist sections (`read_checklist` with `category`) and mark items as you confirm them. If you start close to the airport with the autopilot already flying, look first (`assess-flight-state`) and do not change what is already right. Do not press `lnav` or `vnav` when the FMC has no route.
+
+## Descent checklist checks
+
+- Perform the system-annunciator recall with the documented panel action, inspect any indicated systems and resolve cautions using their procedure before marking the recall item. A normal flight-instrument snapshot is not an annunciator recall.
+- Set the landing flap/VREF on APPROACH REF using current gross weight and configuration, then read back the selected FLAP/SPD; setting MCP approach speed alone does not complete this item. For missing performance data or `INVALID ENTRY`, use `fmc-setup`'s units and scratchpad procedure: dismiss the error, clear and verify an empty scratchpad, type and verify the exact replacement, then select the field. Do not rebuild the departure route during an arrival just to obtain VREF.
+- If a clean, correctly formatted entry still fails, report the unconfirmed FMC field and use a documented weight/configuration performance source for landing speed. Enter the resulting flap/VREF manually in FLAP/SPD only if supported and verify acceptance; otherwise leave the FMC-entry checklist item unmarked. Keep scanning the airplane during CDU work.
 
 ## Descent
 

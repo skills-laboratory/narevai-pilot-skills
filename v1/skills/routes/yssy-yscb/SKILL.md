@@ -1,6 +1,6 @@
 ---
 name: yssy-yscb
-description: Route details for Sydney YSSY to Canberra YSCB in the Zibo 737-800X: runway 16R, SID GROOK2 WOL, STAR LECE1W, the FMC legs, default performance values, the Canberra ILS Z runway 35 chart numbers and the missed approach. Use when the flight departs YSSY, arrives at YSCB or passes the fixes between them.
+description: "Route details for Sydney YSSY to Canberra YSCB in the Zibo 737-800X: runway 16R, SID GROOK2 WOL, STAR LECE1W, the FMC legs, default performance values, the Canberra ILS Z runway 35 chart numbers and the missed approach. Use when the flight departs YSSY, arrives at YSCB or passes the fixes between them."
 ---
 
 # Sydney to Canberra

@@ -89,6 +89,7 @@ The flight is scored on the checklist items you mark with `mark_checklist`, so a
 - If you did something before you read its section, read the section and mark what you already did and confirmed.
 - Before you move on to the next part of the flight, read the section you are finishing and mark every item you did and confirmed. Leave an item unmarked only if you did not do it or could not confirm it, and say so.
 - Never mark an item you did not do, and never mark a whole section in one go.
+- Resolve conditional items explicitly: evaluate the condition and use a supported not-applicable status if available; otherwise report why the item remains unmarked. Do not inhibit ground-proximity flap warnings for a normal flaps 30/40 landing or invent an RNP change merely to close a checklist item.
 - Marks record your acknowledgement, not the simulator state, so keep reading the airplane as usual.
 
 ## Related skills
