@@ -1,11 +1,18 @@
 ---
 name: descent-and-approach
-description: Descend the Zibo 737-800X from cruise and set up an ILS approach: VNAV or LVL CHG descent, speed and drag, altimeter at the transition, ILS tuning and identification, intercept from below, gear and flaps for a stabilised final. Use from top of descent until LOC and G/S are captured, or when you start within about 25 nm of the airport.
+description: >-
+  Descend the Zibo 737-800X from cruise and set up an ILS approach: VNAV or LVL CHG descent, speed and drag, altimeter at the transition, ILS tuning and identification, intercept from below, gear and flaps for a stabilised final. Use from top of descent until LOC and G/S are captured, or when you start within about 25 nm of the airport.
 ---
 
 # Descent and approach
 
 Use `fly-the-airplane` for how the tools work. Read the `descent` and `approach` checklist sections (`read_checklist` with `category`) and mark items as you confirm them. If you start close to the airport with the autopilot already flying, look first (`assess-flight-state`) and do not change what is already right. Do not press `lnav` or `vnav` when the FMC has no route.
+
+## Arrival preparation
+
+- Open APPROACH REF with `init-ref` and read `fmc-cdu` to confirm the page. Verify gross weight and the calculated VREF for the intended landing flaps. If gross weight is `***.*` or speeds are `---KT`, first check the missing performance data using `fmc-setup`: verify PERF INIT ZFW against gross weight minus fuel, in the CDU's displayed units. Do not keep trying different weight guesses on APPROACH REF or rebuild a valid route.
+- With valid performance data, copy the displayed VREF for the chosen landing flaps into the scratchpad, then insert it at FLAP/SPD (`lsk-4r` when that label is on row 4). Read back the accepted flap/speed pair before marking the VREF item. Set MCP speed from that VREF plus the appropriate correction; a selected MCP speed or scratchpad text alone does not complete APPROACH REF. If no valid reference speed can be obtained, report the limitation and resolve it before final rather than inventing one.
+- Perform the checklist's system-annunciator recall with the documented recall control, then read `fire-and-emergency` and investigate any lit six-pack or Master Caution indication before acknowledging the item. The primary flight-instrument scan does not verify these lamps.
 
 ## Descent
 

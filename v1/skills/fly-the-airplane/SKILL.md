@@ -76,7 +76,7 @@ Guarded and irreversible functions are in `fire-and-emergency`. Do not use them 
 - **VNAV may not start the descent.** With `NAV DATA OUT OF DATE` on the CDU, VNAV PTH can hold cruise even after a lower MCP altitude. Watch the PROG `TO T/D`; if the aircraft does not descend, take `lvl-chg` (annunciates `MCP SPD`) or `v-s` deliberately and manage drag with `speedbrake` value 2.
 - **A radio course may not set.** `set-nav-1-course` / `set-nav-2-course` can be accepted while the reading stays 0; verify the read-back and do not assume APP will track the published course. `nav-1-dme` did not track distance here — prefer the FMC PROG `DTG` and `latitude`/`longitude` for position.
 - **Autoland may not flare.** Even with both CMD lights on, `fma-pitch-armed`/`fma-roll-armed` can stay empty and `fma-pitch` remain `G/S` through 50 ft. If FLARE is not armed by ~350 ft AGL, expect a firm touchdown or go around.
-- **Rollout:** the autopilot disconnects on touchdown (both CMD lights off). Take the rudder immediately. The first `reverse-thrust` may not engage (N1 stayed ~60% and the speed rose); if so set `throttle` 0 and use `brakes`, and reverse only when `reverser-*` actually spools. Without pedal input the aircraft drifts off a narrow runway centreline.
+- **Rollout:** read both CMD lights and `fma-roll` after touchdown rather than assuming a disconnect. If both CMD lights remain on with `ROLLOUT`, retain the coupled rollout until the slow, straight disconnect in `landing`; if the autopilot drops, take directional control immediately. The first `reverse-thrust` may not engage (N1 stayed ~60% and the speed rose); if so set `throttle` 0 and use `brakes`, and reverse only when `reverser-*` actually spools. Without rollout guidance or pedal input the aircraft can drift off a narrow runway centreline.
 - **Transient errors:** `get_function_states` and some `read_group` calls intermittently answer `Simulator is unavailable`; retry the same call.
 - **PDF charts may be unreadable** (`read_document` on a chart returns a PDF resource some models cannot read): fall back to the numbers in the relevant skill and confirm with the user.
 
@@ -89,6 +89,7 @@ The flight is scored on the checklist items you mark with `mark_checklist`, so a
 - If you did something before you read its section, read the section and mark what you already did and confirmed.
 - Before you move on to the next part of the flight, read the section you are finishing and mark every item you did and confirmed. Leave an item unmarked only if you did not do it or could not confirm it, and say so.
 - Never mark an item you did not do, and never mark a whole section in one go.
+- Resolve conditional items explicitly: for a normal flaps 30/40 landing, do not select GPWS flap inhibit for a flaps-15-only item; check the selected procedure and actual RNP before deciding whether an RNP update is needed. Explain not-applicable or unverified items rather than forcing an unnecessary action or claiming completion.
 - Marks record your acknowledgement, not the simulator state, so keep reading the airplane as usual.
 
 ## Related skills
