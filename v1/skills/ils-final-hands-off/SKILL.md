@@ -5,7 +5,7 @@ description: Keep a Zibo 737 ILS/autoland stable after LOC and G/S capture. Use 
 
 # ILS final — hands off the modes
 
-After **VOR/LOC** and **G/S** are captured, the autopilot is flying the approach. Most button presses on final make it worse.
+After valid **VOR/LOC** and **G/S** capture with CMD engaged and deviations converging toward centre, the autopilot is flying the approach. Most button presses on final make it worse. The FMA labels alone do not establish a stable flight path.
 
 Tools: autopilot buttons are the `cockpit_mcp_and_autopilot` tool (`action` values below); readings are `read_reading` / `read_group` on the `flightsim-pilot` server. The client may prefix tool names with the server name.
 
@@ -19,6 +19,8 @@ Learned the hard way on an ILS Y 35 approach: the airplane was descending on the
 4. Salvage attempts (more CMD presses, late VS) produced a high/slow unstable approach near the threshold.
 
 ## Hard rules on final
+
+Cross-check the path, not just negative V/S: on a 3° slope the expected descent rate is about five times ground speed in knots. A sustained sink above 1000 ft/min on final unless specifically briefed, or a deviation beyond one dot and worsening, calls for a go-around when detected. Do not wait for 1000 ft AGL or the FLARE check while the descent is already unsafe; a full-scale G/S pointer is not normal captured tracking.
 
 Once **VOR/LOC** is active and **G/S** is armed or active:
 
@@ -61,7 +63,7 @@ Read back before touching anything else:
 
 - `fma-pitch`, `fma-pitch-armed`, `fma-roll` (text modes, e.g. `G/S`, `VOR/LOC`)
 - `cmd-a` and `cmd-b` (lights; also `get_function_states`)
-- `flight-instruments.vertical-speed` (must stay negative on G/S)
+- `flight-instruments.vertical-speed` (must match the glidepath and ground speed, not merely stay negative)
 - `flight-instruments.airspeed`
 - `flight-instruments.height-agl` and `altitude`
 
