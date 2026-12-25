@@ -64,6 +64,13 @@ Guarded and irreversible functions are in `fire-and-emergency`. Do not use them 
 3. If the airplane does not match what you expected, re-read the group and `get_function_states`. There is no action history to consult.
 4. Keep scan: attitude, airspeed, altitude, heading, engine, then navigation.
 
+## Keep routine cycles compact
+
+- Use one `read_flight_deck_indications` snapshot for a routine cycle. Request extra groups only for values it does not contain, or when the earlier reading is no longer current; do not reread an unchanged value merely to repeat the same check.
+- When stopped or stable on verified autopilot modes, request independent readings and submit individual checklist marks for already-confirmed items in the same decision cycle. Keep each mark separate and timely; never mark an entire section without checking its items. Control changes still require action, read-back, then a decision before the next dependent action.
+- Read the current phase skill and applicable route guidance, retaining the confirmed procedure and targets rather than repeatedly loading unchanged instructions. Brief the descent and landing before top of descent, not during a manual-control interval.
+- Keep a short plan of the next fix, altitude restriction, speed/configuration target and trigger for the next scan. Shorten the scan interval near a turn, level-off, speed limit or approach capture; do not substitute a long unattended wait for monitoring or omit verification to reduce calls.
+
 ## 4. If you are lost
 
 - Charts and airport procedures are `flightsim-pilot` documents. `list_documents` with kind `chart` or `sop` and the airport ICAO, then `read_document`.
